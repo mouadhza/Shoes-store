@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mouadh Zayani — Student &amp; Thinker</title>
+<meta name="claude:search" content="Personal portfolio of Mouadh Zayani, a computer science student from Tunisia. A dark luxury one-page site with a hero, about, an interactive journey timeline, learning skills, interests like philosophy, gaming, languages, sport and cinema, a projects section with small web tools and a bookshop of books Mouadh has read, a philosophy section and professional contact links. Purple and blue glow on near-black.">
+<meta name="theme-color" content="#08080d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8C%8C%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Mouadh Zayani: Computer Science student from Tunisia. Building my future, one project at a time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+/* ============ 1. TOKENS (edit colors/fonts here) ============ */
+:root{
+  --bg:#08080d; --navy:#0d1128; --navy2:#141a3a;
+  --purple:#8b5cf6; --blue:#2563eb; --lilac:#c4b5fd; --sky:#93c5fd;
+  --text:#ecebf7; --muted:#a2a5c4; --line:rgba(139,92,246,.2);
+  --glass:rgba(16,20,48,.55);
+  --surface:rgba(10,12,30,.62); --surface-strong:#11152d; --shadow:rgba(0,0,0,.5);
+  --sans:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  color-scheme:dark;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html[data-theme="light"]{
+  --bg:#f5f6fc; --navy:#e9ebfa; --navy2:#e4e8fb;
+  --text:#17172b; --muted:#555b78; --line:rgba(91,69,170,.22);
+  --glass:rgba(255,255,255,.72); --surface:rgba(255,255,255,.82);
+  --surface-strong:#fff; --shadow:rgba(35,35,75,.14);
+  color-scheme:light;
+}
+html[data-theme="light"] .bg{background:radial-gradient(120% 80% at 50% 0%,var(--navy2),var(--bg) 62%)}
+html[data-theme="light"] .bg::after{opacity:.035}
+html[data-theme="light"] .nav{background:var(--surface);box-shadow:0 12px 40px var(--shadow)}
+html[data-theme="light"] .nav a.l.on{color:#fff}
+html[data-theme="light"] .icons a{background:rgba(255,255,255,.65)}
+html[data-theme="light"] .sk,html[data-theme="light"] .step button{box-shadow:0 10px 30px var(--shadow)}
+html[data-theme="light"] .lang-switch option{background:#fff;color:#17172b}
+html[data-theme="light"] .badge{background:rgba(255,255,255,.82);color:#17172b}
+html[data-theme="light"] .writer-portrait{box-shadow:0 28px 75px var(--shadow),0 0 55px rgba(139,92,246,.12)}
+*,*::before,*::after{box-sizing:inherit;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px;background:var(--bg)}
+body{color:var(--text);font:400 1.05rem/1.7 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--sky);color:var(--bg);padding:.6rem 1rem;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+.wrap{width:min(1160px,100% - 2.5rem);margin-inline:auto}
+section{position:relative;padding:clamp(5rem,11vw,8.5rem) 0}
+svg.lucide{width:1.15em;height:1.15em;stroke-width:1.7;flex:none}
+h2{font:800 clamp(2.3rem,6vw,4.6rem)/1 var(--sans);letter-spacing:-.045em;max-width:15ch}
+.sub{color:var(--muted);margin-top:1.1rem;max-width:52ch}
+.rev{opacity:0;transform:translateY(42px) scale(.975);filter:blur(4px);transition:opacity .8s cubic-bezier(.2,.75,.25,1),transform .8s cubic-bezier(.2,.75,.25,1),filter .8s cubic-bezier(.2,.75,.25,1)}
+.rev.vis{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+
+/* ============ 2. BACKGROUND ============ */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,var(--navy2),var(--bg) 62%)}
+.bg::after{content:"";position:absolute;inset:0;opacity:.06;background-image:linear-gradient(var(--lilac) 1px,transparent 1px),linear-gradient(90deg,var(--lilac) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(circle at 50% 25%,#000,transparent 70%)}
+.blob{position:absolute;border-radius:50%;filter:blur(100px);will-change:transform;animation:drift 24s ease-in-out infinite alternate}
+.b1{width:46vmax;height:46vmax;background:var(--purple);opacity:.3;left:-14vmax;top:-12vmax}
+.b2{width:38vmax;height:38vmax;background:var(--blue);opacity:.24;right:-14vmax;top:30vh;animation-delay:-9s}
+.b3{width:34vmax;height:34vmax;background:#6d28d9;opacity:.2;left:20vw;bottom:-20vmax;animation-delay:-15s}
+@keyframes drift{to{transform:translate3d(5vmax,4vmax,0) scale(1.1)}}
+
+/* ============ 3. NAV ============ */
+.nav{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;padding:.35rem;border:1px solid var(--line);border-radius:999px;background:rgba(10,12,30,.62);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.menu{display:flex;gap:.1rem}
+.nav a.l{white-space:nowrap;padding:.5rem .95rem;border-radius:999px;font-size:.9rem;font-weight:500;color:var(--muted);transition:color .3s,background .3s,box-shadow .3s}
+.nav a.l:hover{color:var(--text);background:rgba(139,92,246,.12)}
+.nav a.l.on{color:#fff;background:linear-gradient(135deg,rgba(139,92,246,.55),rgba(37,99,235,.4));box-shadow:inset 0 0 0 1px rgba(196,181,253,.3),0 0 22px rgba(139,92,246,.4)}
+.brand,.burger{display:none}
+.brand{font:700 .95rem var(--sans);padding:0 .9rem;letter-spacing:-.01em}
+.burger{width:44px;height:44px;border:0;border-radius:50%;background:transparent;cursor:pointer;place-items:center}
+.burger i{display:block;width:18px;height:2px;background:currentColor;border-radius:2px;position:relative;transition:background .2s}
+.burger i::before,.burger i::after{content:"";position:absolute;left:0;width:18px;height:2px;background:currentColor;border-radius:2px;transition:transform .35s var(--ease)}
+.burger i::before{top:-6px}.burger i::after{top:6px}
+.burger[aria-expanded=true] i{background:transparent}
+.burger[aria-expanded=true] i::before{transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded=true] i::after{transform:translateY(-6px) rotate(-45deg)}
+
+/* ============ 4. BUTTONS ============ */
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.6rem;border-radius:999px;font-weight:600;border:1px solid var(--line);background:transparent;cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s,background .35s,border-color .35s}
+.btn.pri{border:0;background:linear-gradient(120deg,var(--purple),#6d5bf0 50%,var(--blue));box-shadow:0 10px 34px rgba(99,70,240,.45),inset 0 1px 0 rgba(255,255,255,.28)}
+.btn:hover{transform:translateY(-3px)}
+.btn.pri:hover{box-shadow:0 16px 46px rgba(99,70,240,.65),inset 0 1px 0 rgba(255,255,255,.28)}
+.btn:not(.pri):hover{background:rgba(139,92,246,.12);border-color:var(--lilac)}
+.btn svg{transition:transform .35s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+
+/* ============ 5. HERO ============ */
+.hero{overflow-x:clip;min-height:100svh;display:grid;align-items:center;padding:7rem 0 4rem}
+.hero .wrap{display:grid;grid-template-columns:1.3fr .8fr;gap:2rem;align-items:center}
+.where{display:flex;align-items:center;gap:.6rem;color:var(--sky);font-weight:500;margin-bottom:1.3rem}
+.where i{width:8px;height:8px;border-radius:50%;background:var(--sky);animation:ping 2.6s infinite}
+@keyframes ping{70%,100%{box-shadow:0 0 0 12px rgba(147,197,253,0)}0%{box-shadow:0 0 0 0 rgba(147,197,253,.55)}}
+h1{font:800 clamp(3.3rem,9.6vw,8.4rem)/.88 var(--sans);letter-spacing:-.055em;background:linear-gradient(100deg,#fff 5%,var(--lilac) 45%,var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+h1 span{display:block}
+.tag{font:italic 400 clamp(1.7rem,4vw,3rem)/1.1 var(--serif);margin:1.8rem 0 1.1rem;letter-spacing:-.01em}
+.lead{color:var(--muted);max-width:44ch}
+.cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2.1rem}
+.icons{display:flex;gap:.6rem;margin-top:2.2rem}
+.icons a{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(13,17,40,.5);color:var(--muted);transition:transform .35s var(--ease),color .3s,background .3s,box-shadow .3s}
+.icons a:hover{transform:translateY(-4px);color:#fff;background:rgba(139,92,246,.35);box-shadow:0 10px 28px rgba(139,92,246,.4)}
+.in{opacity:0;transform:translateY(26px);animation:rise .95s var(--ease) forwards;animation-delay:calc(var(--d,0)*120ms + 150ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* 3D-inspired visual: tilting glass cube stack + orbit */
+.stage{position:relative;aspect-ratio:1;width:min(100%,460px);justify-self:center;perspective:1000px}
+.rig{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .3s ease-out}
+.core{position:absolute;inset:26%;border-radius:32%;background:radial-gradient(circle at 30% 25%,#fff 0,var(--lilac) 12%,var(--purple) 45%,#1a1450 85%);box-shadow:0 0 90px 8px rgba(139,92,246,.5),0 0 200px 30px rgba(37,99,235,.18),inset -24px -30px 60px rgba(8,8,13,.7);transform:translateZ(40px) rotate(12deg)}
+.pane{position:absolute;border-radius:28px;border:1px solid rgba(196,181,253,.28);background:linear-gradient(145deg,rgba(139,92,246,.16),rgba(37,99,235,.06));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.p1{inset:6% 14% 40% 6%;transform:translateZ(-30px) rotate(-10deg)}
+.p2{inset:42% 4% 8% 30%;transform:translateZ(90px) rotate(8deg)}
+.ring{position:absolute;inset:2%;border-radius:50%;border:1px dashed rgba(147,197,253,.28);animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chip{position:absolute;display:flex;align-items:center;gap:.5rem;padding:.5rem .95rem;border-radius:14px;font-size:.84rem;font-weight:600;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 30px rgba(0,0,0,.45);animation:float 8s ease-in-out infinite}
+.chip svg{color:var(--sky)}
+.c1{left:-4%;top:14%}.c2{right:-6%;top:44%;animation-delay:-3s}.c3{left:6%;bottom:4%;animation-delay:-5s}
+@keyframes float{50%{transform:translateY(-14px)}}
+
+/* ============ 6. ABOUT ============ */
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.about h2{position:sticky;top:110px}
+.about .big{font:400 clamp(1.5rem,2.6vw,2.1rem)/1.3 var(--serif);margin:1.5rem 0 0}
+.about p{color:var(--muted);margin-top:1.2rem}
+.langs{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.8rem}
+.langs span{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:999px;border:1px solid var(--line);background:rgba(139,92,246,.09);font-size:.92rem}
+.langs em{font-style:normal;color:var(--sky);font-size:.8rem}
+
+/* ============ 7. TIMELINE ============ */
+.tl{position:relative;margin-top:3.2rem;padding-left:2.4rem}
+.tl::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--purple),var(--blue),transparent)}
+.step{position:relative;margin-bottom:1rem}
+.step::before{content:"";position:absolute;left:-2.4rem;top:1.55rem;width:24px;height:24px;border-radius:50%;background:var(--bg);border:2px solid var(--purple);transition:background .4s,box-shadow .4s}
+.step.open::before{background:var(--purple);box-shadow:0 0 0 6px rgba(139,92,246,.2),0 0 24px rgba(139,92,246,.7)}
+.step button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;text-align:left;padding:1.2rem 1.5rem;border-radius:22px;border:1px solid var(--line);background:var(--glass);cursor:pointer;transition:border-color .3s,background .3s}
+.step button:hover{border-color:rgba(196,181,253,.5)}
+.step .when{color:var(--sky);font-size:.86rem}
+.step h3{font:inherit;margin:0}
+.step .t{display:block;font:700 1.25rem var(--sans);letter-spacing:-.02em}
+.step button svg{transition:transform .4s var(--ease);color:var(--muted)}
+.step.open button svg{transform:rotate(45deg)}
+.step .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.step.open .body{grid-template-rows:1fr}
+.step .body>div{overflow:hidden}
+.step .body p{color:var(--muted);padding:1rem 1.5rem .4rem;max-width:62ch}
+
+/* ============ 8. SKILLS ============ */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:3rem}
+.sk{position:relative;padding:1.5rem;border-radius:26px;background:var(--glass);border:1px solid var(--line);overflow:hidden;transition:transform .45s var(--ease),border-color .4s,box-shadow .4s}
+.sk::before{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--x,50%) var(--y,0%),rgba(139,92,246,.35),transparent 70%);opacity:0;transition:opacity .4s}
+.sk:hover{transform:translateY(-6px);border-color:rgba(196,181,253,.5);box-shadow:0 24px 60px rgba(99,70,240,.25)}
+.sk:hover::before{opacity:1}
+.sk>*{position:relative}
+.sk .ico{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:linear-gradient(140deg,rgba(139,92,246,.55),rgba(37,99,235,.35));margin-bottom:1rem;transition:transform .5s var(--ease)}
+.sk:hover .ico{transform:rotate(-8deg) scale(1.08)}
+.sk h3{font:700 1.1rem var(--sans);letter-spacing:-.02em}
+.sk p{color:var(--muted);font-size:.92rem;line-height:1.5;margin-top:.35rem}
+.sk.wide{grid-column:span 2}
+.note{margin-top:1.4rem;color:var(--muted);font-size:.92rem;display:flex;gap:.6rem;align-items:center}
+
+/* ============ 9. INTERESTS ============ */
+.int{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,5rem);align-items:center;margin-top:clamp(3rem,7vw,6rem)}
+.int:nth-of-type(even) .art{order:2}
+.art{position:relative;aspect-ratio:5/4;border-radius:32px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.55);transition:transform .7s var(--ease),box-shadow .7s}
+.art:hover{transform:translateY(-6px) rotate(-.5deg);box-shadow:0 40px 90px rgba(99,70,240,.3)}
+.art svg.a{position:absolute;inset:0;width:100%;height:100%;transition:transform 1.2s var(--ease)}
+.art:hover svg.a{transform:scale(1.06)}
+.int h3{font:800 clamp(1.8rem,3.6vw,2.8rem)/1.05 var(--sans);letter-spacing:-.04em;display:flex;align-items:center;gap:.8rem}
+.int h3 svg{color:var(--lilac);width:1em;height:1em}
+.int .quote{font:italic 400 1.5rem/1.3 var(--serif);color:var(--lilac);margin-top:1rem}
+.int p{color:var(--muted);margin-top:1rem;max-width:46ch}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem;list-style:none;padding:0}
+.tags li{padding:.3rem .85rem;border-radius:999px;font-size:.84rem;background:rgba(139,92,246,.1);border:1px solid var(--line)}
+
+/* ============ 10. READING ============ */
+
+/* ============ 11. FAVOURITE WRITER ============ */
+.writer-feature{display:flex;flex-direction:column;align-items:center;text-align:center;margin:3rem auto 0;max-width:420px}
+.writer-portrait{width:min(100%,310px);aspect-ratio:4/5;object-fit:cover;object-position:center 24%;border-radius:30px;border:1px solid rgba(196,181,253,.32);box-shadow:0 28px 75px rgba(0,0,0,.55),0 0 55px rgba(139,92,246,.18);transition:transform .65s var(--ease),box-shadow .65s}
+.writer-feature:hover .writer-portrait{transform:translateY(-7px) scale(1.015);box-shadow:0 38px 90px rgba(99,70,240,.3)}
+.writer-name{font:400 clamp(2rem,5vw,3rem)/1.05 var(--serif);margin-top:1.35rem;color:var(--text)}
+.writer-caption{font-size:.82rem;color:var(--muted);margin-top:.55rem}
+.writer-caption a{color:var(--sky);text-decoration:underline;text-underline-offset:3px}
+
+/* ============ 12. TV SERIES ============ */
+.series-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3rem}
+.series-card{position:relative;min-height:170px;padding:1.5rem;border-radius:26px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(139,92,246,.13),rgba(37,99,235,.08)),var(--glass);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .4s var(--ease),border-color .3s,box-shadow .3s}
+.series-card::before{content:"";position:absolute;width:170px;height:170px;right:-55px;top:-75px;border-radius:50%;background:rgba(139,92,246,.18);filter:blur(12px)}
+.series-card:hover{transform:translateY(-6px);border-color:rgba(196,181,253,.5);box-shadow:0 24px 60px rgba(99,70,240,.22)}
+.series-card>*{position:relative}
+.series-card small{color:var(--sky);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.5rem}
+.series-card h3{font:700 1.35rem/1.2 var(--sans);letter-spacing:-.03em}
+/* ============ 12B. FAVOURITE CHARACTERS ============ */
+.character-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3rem}
+.character-card{position:relative;min-height:205px;padding:1.6rem;border-radius:26px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(139,92,246,.16),rgba(37,99,235,.08) 65%),var(--glass);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;transition:transform .4s var(--ease),border-color .3s,box-shadow .3s}
+.character-card::before{content:"";position:absolute;width:190px;height:190px;right:-75px;top:-95px;border-radius:50%;background:rgba(147,197,253,.13);filter:blur(14px)}
+.character-card:hover{transform:translateY(-6px);border-color:rgba(196,181,253,.55);box-shadow:0 24px 60px rgba(99,70,240,.24)}
+.character-card>*{position:relative}
+.character-card .character-index{font:italic 400 1.25rem var(--serif);color:var(--lilac)}
+.character-card .card-link-icon,.series-card .card-link-icon{position:absolute;right:1.4rem;bottom:1.4rem;color:var(--sky);opacity:.75;transition:transform .3s,opacity .3s}
+.character-card:hover .card-link-icon,.series-card:hover .card-link-icon{transform:translate(3px,-3px);opacity:1}
+.character-card,.series-card{color:inherit;text-decoration:none}
+.character-card h3{font:700 clamp(1.25rem,2.3vw,1.65rem)/1.15 var(--sans);letter-spacing:-.03em;margin-top:1.5rem}
+.character-card small{color:var(--sky);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;margin-top:.55rem}
+
+/* ============ 12. PROJECTS ============ */
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;margin-top:3rem}
+.pj{position:relative;border-radius:30px;border:1px solid var(--line);background:var(--glass);overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s,border-color .4s}
+.pj:hover{transform:translateY(-8px);border-color:rgba(196,181,253,.5);box-shadow:0 36px 80px rgba(99,70,240,.28)}
+.pj .shot{position:relative;aspect-ratio:16/10;overflow:hidden}
+.pj .shot svg,.pj .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.pj:hover .shot svg,.pj:hover .shot img{transform:scale(1.07)}
+.badge{position:absolute;left:1rem;top:1rem;padding:.3rem .8rem;border-radius:999px;font-size:.78rem;font-weight:600;background:rgba(8,8,13,.65);border:1px dashed var(--lilac);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.pj .txt{padding:1.5rem 1.6rem 1.7rem}
+.project-empty{grid-column:1/-1;padding:2.2rem;border-radius:30px;border:1px solid var(--line);background:var(--glass);text-align:center;display:grid;justify-items:center;gap:.8rem}.project-empty .ico{display:grid;place-items:center;width:54px;height:54px;border-radius:16px;background:linear-gradient(140deg,rgba(139,92,246,.55),rgba(37,99,235,.35));color:var(--sky)}.project-empty h3{font:700 1.3rem var(--sans)}.project-empty p{color:var(--muted);max-width:55ch}
+.pj h3{font:700 1.4rem var(--sans);letter-spacing:-.03em}
+.pj p{color:var(--muted);margin-top:.5rem;font-size:.97rem}
+.pl{display:flex;gap:1.2rem;margin-top:1.1rem;font-weight:600;font-size:.94rem}
+.pl a,.pl span{display:inline-flex;align-items:center;gap:.4rem}
+.pl a{border-bottom:1px solid var(--purple);padding-bottom:1px;transition:color .3s}
+.pl a:hover{color:var(--sky)}
+.pl span{color:var(--muted);opacity:.7}
+
+/* ============ 11. PHILOSOPHY ============ */
+.phil{text-align:center;overflow:hidden}
+.phil h2{margin-inline:auto;font:400 clamp(3.4rem,11vw,9rem)/.95 var(--serif);letter-spacing:-.03em;font-style:italic;max-width:none;background:linear-gradient(100deg,#fff,var(--lilac) 50%,var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.1em}
+.stm{max-width:900px;margin:clamp(3rem,7vw,5.5rem) auto 0;display:grid;gap:clamp(1.8rem,4vw,3rem)}
+.stm p{font:400 clamp(1.6rem,3.8vw,2.8rem)/1.15 var(--serif);letter-spacing:-.01em;color:var(--text);position:relative;padding-top:1.6rem}
+.stm p::before{content:"";position:absolute;left:50%;top:0;width:48px;height:2px;transform:translateX(-50%);background:linear-gradient(90deg,var(--purple),var(--blue))}
+.stm p:nth-child(2){color:var(--lilac)}.stm p:nth-child(3){color:var(--sky)}
+
+/* ============ 12. CONTACT ============ */
+.panel{position:relative;overflow:hidden;padding:clamp(2.5rem,7vw,5.5rem) clamp(1.4rem,5vw,4.5rem);border-radius:46px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(139,92,246,.26),rgba(13,17,40,.75) 55%,rgba(37,99,235,.2));box-shadow:0 40px 100px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.1)}
+.panel::before{content:"";position:absolute;width:60%;aspect-ratio:1;right:-15%;top:-35%;background:radial-gradient(circle,rgba(139,92,246,.45),rgba(37,99,235,.2) 50%,transparent 70%);filter:blur(30px);pointer-events:none}
+.panel>*{position:relative}
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;margin-top:2.6rem;max-width:520px}
+.cc{display:flex;flex-direction:column;gap:.5rem;padding:1.4rem;border-radius:24px;border:1px solid var(--line);background:rgba(8,8,13,.45);transition:transform .4s var(--ease),border-color .3s,background .3s,box-shadow .3s}
+a.cc:hover{transform:translateY(-5px);border-color:var(--lilac);background:rgba(139,92,246,.18);box-shadow:0 18px 44px rgba(99,70,240,.3)}
+.cc svg{color:var(--lilac);width:1.4rem;height:1.4rem}
+.cc small{color:var(--muted);font-size:.84rem}
+.cc b{font-weight:600;word-break:break-word;font-size:1.02rem}
+.soc{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.soc a,.soc span{display:inline-flex;align-items:center;gap:.55rem;padding:.6rem 1.1rem;border-radius:999px;border:1px solid var(--line);font-size:.92rem;transition:background .3s,transform .3s var(--ease)}
+.soc a:hover{background:rgba(139,92,246,.3);transform:translateY(-3px)}
+.soc span{border-style:dashed;color:var(--muted)}
+footer{padding:2rem 0 3rem;text-align:center;color:var(--muted);font-size:.9rem}
+
+/* ============ 13. RESPONSIVE ============ */
+@media (max-width:1240px){
+  .nav{width:calc(100% - 1.5rem);max-width:760px;justify-content:space-between;border-radius:26px;flex-wrap:wrap}
+  .brand,.burger{display:grid}
+  .brand{display:block}
+  .menu{display:none;width:100%;flex-direction:column;padding:.3rem 0 .6rem}
+  .nav.open .menu{display:flex}
+  .nav.open{max-height:calc(100svh - 28px - env(safe-area-inset-top,0px));overflow-y:auto}
+  .brand{order:0}.theme-toggle{order:1}.lang-switch{order:2}.burger{order:3}.menu{order:4}
+  .nav a.l{padding:.85rem 1rem}
+}
+@media (max-width:900px){
+  .hero .wrap,.about .wrap,.int,.projects,.cards{grid-template-columns:1fr}
+  .int:nth-of-type(even) .art{order:0}
+  .about h2{position:static}
+  .stage{width:min(78%,380px);margin-top:1rem}
+  .skills{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:520px){.skills{grid-template-columns:1fr}.sk.wide{grid-column:auto}.chip{font-size:.75rem;padding:.4rem .7rem}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .in,.rev{opacity:1;transform:none}
+}
+@media (max-width:900px){.series-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.character-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.character-grid,.series-grid{grid-template-columns:1fr}}
+
+/* ============ LANGUAGE SWITCH ============ */
+.lang-switch{appearance:none;-webkit-appearance:none;cursor:pointer;color:var(--text);background:rgba(139,92,246,.14);border:1px solid var(--line);border-radius:999px;padding:.55rem 2rem .55rem .9rem;font:600 .86rem var(--sans);outline:none;min-width:112px;background-image:linear-gradient(45deg,transparent 50%,var(--lilac) 50%),linear-gradient(135deg,var(--lilac) 50%,transparent 50%);background-position:calc(100% - 13px) 50%,calc(100% - 9px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.lang-switch option{background:#11152d;color:#fff}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:40px;padding:.45rem .8rem;border:1px solid var(--line);border-radius:999px;background:rgba(139,92,246,.12);color:var(--text);font:600 .82rem var(--sans);cursor:pointer;white-space:nowrap;transition:background .25s,border-color .25s,transform .25s}
+.theme-toggle:hover{background:rgba(139,92,246,.22);border-color:var(--lilac);transform:translateY(-1px)}
+.theme-toggle svg{width:1rem;height:1rem;color:var(--sky)}
+@media(max-width:1240px){.theme-toggle{margin-right:.35rem}}
+
+.lang-switch:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+@media(max-width:1240px){.lang-switch{margin-left:auto;margin-right:.35rem}}
+
+
+
+/* ============ COMMUNITY GUESTBOOK ============ */
+.guestbook-shell{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:1.25rem;margin-top:2.5rem;align-items:start}
+.guestbook-form,.guestbook-feed{border:1px solid var(--line);border-radius:28px;background:var(--glass);backdrop-filter:blur(16px);padding:clamp(1.2rem,3vw,2rem);box-shadow:0 22px 60px var(--shadow)}
+.guestbook-form{display:grid;gap:1rem}
+.guestbook-form label{display:grid;gap:.55rem;color:var(--text);font-weight:600;font-size:.92rem}
+.guestbook-form input,.guestbook-form textarea{width:100%;border:1px solid var(--line);border-radius:14px;background:var(--surface-strong);color:var(--text);padding:.9rem 1rem;font:inherit;outline:none;transition:border-color .5s,box-shadow .5s}
+.guestbook-form textarea{min-height:130px;resize:vertical}
+.guestbook-form input:focus,.guestbook-form textarea:focus{border-color:var(--purple);box-shadow:0 0 0 4px rgba(139,92,246,.12)}
+.guestbook-form button{justify-content:center;width:100%}
+.guestbook-status{min-height:1.4em;color:var(--muted);font-size:.88rem}
+.guestbook-status.error{color:#fca5a5}.guestbook-status.success{color:#86efac}
+.guestbook-feed-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.guestbook-feed-head h3{font-size:1.2rem}
+.guestbook-count{color:var(--muted);font-size:.82rem}
+.guestbook-messages{display:grid;gap:.8rem;max-height:560px;overflow:auto;padding-right:.2rem}
+.guest-message{border:1px solid var(--line);border-radius:18px;padding:1rem;background:rgba(139,92,246,.055);animation:guestIn .55s cubic-bezier(.22,1,.36,1) both}
+.guest-message-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.45rem}
+.guest-message-name{font-weight:700;overflow-wrap:anywhere}.guest-message-date{font-size:.75rem;color:var(--muted);white-space:nowrap}
+.guest-message-text{color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+.guest-empty{padding:2rem 1rem;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:18px}
+.guest-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+@keyframes guestIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(max-width:760px){.guestbook-shell{grid-template-columns:1fr}.guestbook-messages{max-height:440px}}
+@media(prefers-reduced-motion:reduce){.guest-message{animation:none}}
+
+/* Slower, softer interactions for a more polished feel */
+.btn,.icons a,.sk,.art,.book,.writer-portrait,.series-card,.character-card,.pj,.cc,.soc a,.nav a.l,.theme-toggle,.step button,.step button svg,.card-link-icon {
+  transition-duration:.75s !important;
+  transition-timing-function:cubic-bezier(.22,1,.36,1) !important;
+}
+ .book-cover img,.art svg.a,.sk .ico,.btn svg {
+  transition-duration:.9s !important;
+  transition-timing-function:cubic-bezier(.22,1,.36,1) !important;
+}
+
+/* Premium motion: gentle reveal, desktop cursor and magnetic controls */
+.rev{transform:translateY(30px);transition:opacity 1.05s cubic-bezier(.22,1,.36,1),transform 1.05s cubic-bezier(.22,1,.36,1)}
+.rev.vis{transform:translateY(0)}
+html{scroll-behavior:smooth}
+.magnetic{translate:var(--mag-x,0px) var(--mag-y,0px);transition:translate .45s cubic-bezier(.22,1,.36,1)}
+.custom-cursor{position:fixed;left:0;top:0;width:34px;height:34px;border:1px solid rgba(196,181,253,.9);border-radius:50%;pointer-events:none;z-index:9999;opacity:0;transform:translate3d(-100px,-100px,0) translate(-50%,-50%);transition:width .35s cubic-bezier(.22,1,.36,1),height .35s cubic-bezier(.22,1,.36,1),border-color .35s,background .35s,opacity .2s;mix-blend-mode:difference}
+.custom-cursor::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
+.custom-cursor.visible{opacity:1}
+.custom-cursor.hovering{width:54px;height:54px;border-color:#fff;background:rgba(196,181,253,.12)}
+@media(hover:hover) and (pointer:fine) and (min-width:901px){
+  body,body a,body button,body select{cursor:none}
+  .custom-cursor{display:block}
+}
+@media(hover:none),(pointer:coarse),(max-width:900px){.custom-cursor{display:none!important}.magnetic{translate:none!important}}
+@media(prefers-reduced-motion:reduce){
+  .custom-cursor{display:none!important}
+  .magnetic{translate:none!important}
+  .rev{opacity:1;transform:none;transition:none}
+}
+
+</style>
+<noscript><style>.rev,.in{opacity:1;transform:none}</style></noscript>
+<style id="mz-polish">
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.mz-skip{position:fixed;left:12px;top:-64px;z-index:2147483647;padding:10px 16px;border-radius:8px;background:#fff;color:#000;font:600 14px/1 system-ui,sans-serif;text-decoration:none;transition:top .15s}.mz-skip:focus{top:12px}
+.mz-sr{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.about-head{position:sticky;top:110px}
+.about .about-head h2{position:static}
+@media(max-width:900px){.about-head{position:static}}
+</style>
+<style id="mz-fun">
+.fun-toast{position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));z-index:9998;max-width:min(92vw,440px);padding:.7rem 1.1rem;border:1px solid var(--line);border-radius:16px;background:var(--surface-strong,rgba(14,16,38,.94));color:var(--text);font-size:.9rem;line-height:1.45;text-align:center;box-shadow:0 18px 50px var(--shadow);backdrop-filter:blur(14px);transform:translate(-50%,16px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.fun-toast.on{opacity:1;transform:translate(-50%,0)}
+.fun-status{display:block;margin-top:1rem;min-height:1.6em;padding:0;border:0;background:none;font:inherit;font-size:.95rem;color:var(--lilac);text-align:left;cursor:pointer}
+.fun-status::before{content:"";display:inline-block;width:.5rem;height:.5rem;margin-right:.55rem;border-radius:50%;background:#86efac;animation:funping 2s infinite}
+@keyframes funping{0%{box-shadow:0 0 0 0 rgba(134,239,172,.6)}70%,100%{box-shadow:0 0 0 .5rem rgba(134,239,172,0)}}
+.fun-tip{position:fixed;z-index:9997;max-width:240px;padding:.55rem .8rem;border-radius:12px;background:var(--purple);color:#fff;font-size:.82rem;line-height:1.4;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .18s,transform .18s}
+.fun-tip.on{opacity:1;transform:none}
+.fun-p{margin-top:.6rem;font:italic 400 .98rem/1.4 var(--serif);color:var(--lilac)}
+.fun-load{position:fixed;inset:0;z-index:9999;display:grid;place-content:center;gap:.8rem;text-align:center;background:var(--bg);color:var(--text);cursor:pointer;animation:funhide .4s ease 3s forwards}
+.fun-load b{font:700 1.6rem var(--serif)}.fun-load span{min-height:1.5em;color:var(--muted);font-size:.95rem}
+.fun-load.gone{display:none}
+@keyframes funhide{to{opacity:0;visibility:hidden}}
+html.fun-party{animation:funhue 4s linear}
+@keyframes funhue{to{filter:hue-rotate(360deg)}}
+.btn:active,.step button:active{transform:scale(.96)}
+@media(prefers-reduced-motion:reduce){.fun-load{display:none}html.fun-party{animation:none}.fun-status::before{animation:none}.fun-toast,.fun-tip{transition:none}}
+</style>
+<style id="mz-fun2">
+.fun-greet{display:inline-block;margin:0 0 .9rem;padding:.35rem .85rem;border:1px dashed var(--line);border-radius:999px;color:var(--lilac);font-size:.85rem;line-height:1.4}
+.rig{transition:transform .3s ease-out,scale .45s,rotate .45s,filter .45s}
+.rig.fun-oc{scale:1.1;rotate:9deg;filter:brightness(1.5) saturate(1.6)}
+.fun-corp{margin-top:1.4rem}
+.menu a.l.fun-seen::after{content:"";display:inline-block;width:5px;height:5px;margin-left:.45rem;border-radius:50%;background:var(--lilac);vertical-align:middle;opacity:.85}
+.int .art,#skills .note{cursor:pointer}
+.sk:hover .ico{animation:funwig .6s ease}
+@keyframes funwig{30%{rotate:-14deg}60%{rotate:10deg}}
+.fun-roll{margin-top:1.1rem}
+footer{position:relative}
+.fun-sig{margin:.5rem 0 0;font-size:.8rem;opacity:.85}
+.fun-bug{position:absolute;bottom:.3rem;left:4%;padding:.5rem;border:0;background:none;font-size:1.05rem;cursor:pointer;animation:funcrawl 16s linear infinite alternate;transition:scale .4s,rotate .4s,opacity .4s}
+.fun-bug.sq{scale:0;rotate:200deg;opacity:0}
+#h-tag:empty,#h-sub:empty{display:none}
+@keyframes funcrawl{to{left:88%}}
+html.fun-dev *{outline:1px solid rgba(139,92,246,.5)!important}
+@media(prefers-reduced-motion:reduce){.fun-bug,.sk:hover .ico{animation:none}.rig{transition:transform .3s ease-out}}
+</style>
+</head>
+<body>
+<div class="reading-progress" id="reading-progress" aria-hidden="true"><span></span></div>
+<div class="custom-cursor" id="custom-cursor" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bg" aria-hidden="true"><div class="blob b1" data-p=".05"></div><div class="blob b2" data-p="-.04"></div><div class="blob b3" data-p=".07"></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#0d1128"/></linearGradient>
+  <linearGradient id="gb" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+  <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#141a3a"/><stop offset="1" stop-color="#08080d"/></linearGradient>
+</defs></svg>
+
+<nav class="nav" id="nav" aria-label="Main">
+  <a class="brand" href="#home">MZ</a>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme"><i data-lucide="sun"></i><span class="theme-label">Light</span></button>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Toggle menu"><i></i></button>
+  <select class="lang-switch" id="language-switch" aria-label="Choose language">
+    <option value="en">🇬🇧 English</option><option value="fr">🇫🇷 Français</option><option value="es">🇪🇸 Español</option>
+  </select>
+  <div class="menu" id="menu"></div>
+</nav>
+
+<main id="main">
+<section class="calude-banner" aria-label="A playful credit to Claude"><h2>MADE BY UNCLE CLAUDE</h2><p>MOUADH HAD THE VISION. UNCLE CLAUDE HAD THE TOKENS.</p><span class="calude-caption">HUMAN IDEAS • QUESTIONABLE AI SUPERVISION</span></section>
+<noscript><p style="text-align:center;padding:6rem 1rem 0">This portfolio needs JavaScript to display its content.</p></noscript>
+<section class="hero" id="home">
+  <div class="wrap">
+    <div>
+      <p class="where in" style="--d:0"><i></i><span id="h-loc"></span></p>
+      <h1 class="in" style="--d:1" id="h-name" aria-label="Mouadh Zayani"></h1>
+      <p class="tag in" style="--d:2" id="h-tag"></p>
+      <p class="lead in" style="--d:3" id="h-sub"></p>
+      <div class="cta in" style="--d:4">
+        <a class="btn pri" href="#interests">Explore my world <i data-lucide="arrow-right"></i></a>
+        <a class="btn" href="#journey">Discover my journey</a>
+      </div>
+      <div class="icons in" style="--d:5" id="h-icons"></div>
+    </div>
+    <div class="stage in" style="--d:3" aria-hidden="true">
+      <div class="ring"></div>
+      <div class="rig" id="rig"><div class="pane p1"></div><div class="core"></div><div class="pane p2"></div></div>
+      <div class="chip c1"><i data-lucide="code-2"></i>Learning</div>
+      <div class="chip c2"><i data-lucide="brain"></i>Thinking</div>
+      <div class="chip c3"><i data-lucide="compass"></i>Becoming</div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-head"><h2 class="rev">Beyond the screen.</h2></div>
+    <div class="rev" id="about-body"></div>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="wrap">
+    <div class="rev"><h2>My journey.</h2><p class="sub">A path still being written. Select a step to read more.</p></div>
+    <div class="tl rev" id="tl"></div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="rev"><h2>What I’m learning.</h2><p class="sub">These are the tools I’m exploring right now. I’m a student, so this list will keep growing.</p></div>
+    <div class="skills" id="skills-grid"></div>
+    <p class="note rev"><i data-lucide="sprout"></i>Learning in progress. No ratings, just curiosity.</p>
+  </div>
+</section>
+
+<section id="interests">
+  <div class="wrap">
+    <div class="rev"><h2>Beyond technology.</h2><p class="sub">The things that shape how I think, long before I open an editor.</p></div>
+    <div id="int-list"></div>
+  </div>
+</section>
+
+<section id="writer">
+  <div class="wrap">
+    <div class="rev"><h2>My Favourite Writer.</h2><p class="sub">A writer whose work leaves a lasting impression.</p></div>
+    <figure class="writer-feature rev">
+      <img class="writer-portrait" src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Dostoevsky_1872.jpg" alt="Portrait of Fyodor Dostoevsky, painted by Vasily Perov in 1872" width="620" height="775" loading="lazy" decoding="async" onerror="this.style.display='none'">
+      <figcaption>
+        <div class="writer-name">Fyodor Dostoevsky</div>
+        <div class="writer-caption">Portrait by Vasily Perov, 1872 · <a href="https://commons.wikimedia.org/wiki/File:Dostoevsky_1872.jpg" target="_blank" rel="noopener">Public domain image</a></div>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+
+<section id="projects">
+  <div class="wrap">
+    <div class="rev"><h2>Projects.</h2><p class="sub">Projects I’ve built, ideas I’m shaping, and things I’m learning by making them real.</p></div>
+    <div class="projects" id="pj-grid"></div>
+  </div>
+</section>
+
+
+<section id="guestbook">
+  <div class="wrap">
+    <div class="rev"><h2>Say hello.</h2><p class="sub">A little space for visitors to say hello, share a thought, or leave a message for the next person.</p></div>
+    <div class="guestbook-shell">
+      <form class="guestbook-form" id="guestbook-form">
+        <label><span id="guest-name-label">Your name</span><input id="guest-name" name="name" type="text" minlength="2" maxlength="24" autocomplete="nickname" placeholder="Choose a name" required></label>
+        <label><span id="guest-message-label">Your message</span><textarea id="guest-message" name="message" maxlength="400" placeholder="Write something..." required></textarea></label>
+        <label class="guest-honeypot" aria-hidden="true">Website<input id="guest-website" type="text" tabindex="-1" autocomplete="off"></label>
+        <button class="btn pri" id="guest-submit" type="submit">Send message <i data-lucide="send"></i></button>
+        <p class="guestbook-status" id="guest-status" role="status" aria-live="polite">Write a name and a message to sign the guestbook.</p>
+      </form>
+      <div class="guestbook-feed">
+        <div class="guestbook-feed-head"><h3 id="guest-feed-title">Community messages</h3><span class="guestbook-count" id="guest-count">0 messages</span></div>
+        <div class="guestbook-messages" id="guest-messages"><div class="guest-empty" id="guest-empty">The guestbook is waiting for its first message.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="phil" id="philosophy">
+  <div class="wrap">
+    <h2 class="rev">Always moving forward.</h2>
+    <div class="stm" id="stm"></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="panel rev">
+      <h2>Your move.</h2>
+      <p class="sub">Questions, ideas, collabs, or a dramatic review of this site? Email me. I reply faster than my code compiles on the first try, which is admittedly a low bar.</p>
+      <div class="cards" id="cards"></div>
+      <div class="soc" id="soc"></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script>
+/* =====================================================================
+   CONFIG — edit everything about the site here. The page renders from it.
+   Leave a social `url` empty ("") until you have a real profile to link.
+   ===================================================================== */
+const CONFIG = {
+  name: ["Mouadh", "Zayani"],
+  headline:[],
+  support:"",
+  email: "mouadhza77@gmail.com",
+  heroLocation: "Tunisia",
+  socials: [
+    { label: "GitHub",    icon: "github",    url: "https://github.com/mouadhza" },
+    { label: "Instagram", icon: "instagram", url: "https://www.instagram.com/mouadh_za?fqnt=aTk4ZTk4bmNyOWIw&utm_source=qr" }
+  ],
+  about: {
+    big: "I’m a Computer Science student from Tunisia. Technology, programming, philosophy and personal development are my hobbies, which my friends politely call “a lot.”",
+    paragraphs: [
+      "I’m constantly exploring new ideas, learning new skills and building toward bigger ambitions. I want to understand how things work, whether that’s a program, a person, or the world around me. (People still have the worst documentation.)",
+      "Computer Science gave me a way to turn curiosity into something I can build. Philosophy and psychology keep me asking better questions about why people think and act the way they do. Coincidentally, this is also how I debug at 2 a.m.",
+      "Looking ahead, I’m drawn to languages and international opportunities, especially studying in Spain. I’m not finished yet, and that’s the point. Version 1.0 is a myth anyway."
+    ],
+    languages: [
+      { name: "Arabic" }, { name: "French" }, { name: "English" },
+      { name: "Spanish", note: "learning" }
+    ]
+  },
+  timeline: [
+    { when: "Foundation", title: "Tunisian Bac Informatique", text: "My Baccalaureate in Computer Science was where programming, logic and databases first became real for me." },
+    { when: "Now", title: "University: Computer Science", text: "I’m currently a Computer Science student, strengthening my fundamentals and learning how to think like an engineer." },
+    { when: "Ongoing", title: "Learning to program", text: "Python, PyQt5, web technologies, PHP and MySQL. I learn by building small things and getting stuck on purpose." },
+    { when: "Ambition", title: "Studying in Spain", text: "I’m interested in studying in Spain. It would combine my academic goals with a language and culture I love." },
+    { when: "Always", title: "Technical and language skills", text: "Every week I try to improve both: better code, better Spanish, and clearer thinking." }
+  ],
+  skills: [
+    { name: "Python", icon: "terminal", text: "Logic, scripts and small programs.", wide: true },
+    { name: "PyQt5", icon: "app-window", text: "Desktop interfaces in Python." },
+    { name: "JavaScript", icon: "braces", text: "Making web pages interactive." },
+    { name: "HTML", icon: "code-2", text: "Structure and meaning for the web." },
+    { name: "CSS", icon: "palette", text: "Layout, style and motion." },
+    { name: "PHP", icon: "server", text: "Server-side basics." },
+    { name: "MySQL", icon: "database", text: "Designing and querying data." },
+    { name: "Algorithms & problem solving", icon: "puzzle", text: "Breaking big problems into clear steps.", wide: true }
+  ],
+  interests: [
+    { title: "Philosophy & Thinking", icon: "book-open", art: "arcs", quote: "Questions matter more than answers.",
+      text: "Books, ideas, human behavior and psychology. I like understanding why people think the way they do, including myself.", tags: ["Books", "Philosophy", "Psychology", "Human behavior"] },
+    { title: "Gaming & Technology", icon: "gamepad-2", art: "grid", quote: "Play, build, understand.",
+      text: "PC gaming, hardware and gaming culture. It’s where my love for technology started, and it still fuels my curiosity.", tags: ["PC gaming", "Hardware", "Gaming culture", "Digital tech"] },
+    { title: "Languages & Culture", icon: "languages", art: "orbit", quote: "Another language, another way to think.",
+      text: "I speak Arabic, French and English, and I’m learning Spanish, especially the Spanish of Spain. Languages are my bridge to the wider world.", tags: ["Arabic", "French", "English", "Spanish (learning)"] },
+    { title: "Sport & Discipline", icon: "dumbbell", art: "bars", quote: "Discipline is a form of self-respect.",
+      text: "Fitness and strength training teach me patience and consistency, the same habits I want in my work and my life.", tags: ["Fitness", "Strength training", "Consistency"] },
+    { title: "Cinema & Stories", icon: "clapperboard", art: "frame", quote: "Great characters are great teachers.",
+      text: "Game of Thrones, Breaking Bad, Vikings. I’m fascinated by complex characters, power, choices and consequences.", tags: ["Game of Thrones", "Breaking Bad", "Vikings", "Characters"] }
+  ],
+  projects: [
+    {
+      title: "MOUZA WATCHLIST",
+      text: "A personal movie and series tracker. Add titles, set watch status, rate favorites, log seasons and episodes, search and filter the collection, and export or import JSON backups. Data is saved in the browser with Local Storage.",
+      tech: ["HTML", "CSS", "JavaScript", "Local Storage", "Responsive Design"],
+      live: "Mouza-Watchlist-Cinematic.html",
+      frame: "#ef4054",
+      code: "",
+      image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNjQwIDQwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMwOTBhMGQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyOTEyMWIiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iciI+PHN0b3Agc3RvcC1jb2xvcj0iI2VmNDA1NCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmOWM4NyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI2NDAiIGhlaWdodD0iNDAwIiBmaWxsPSJ1cmwoI2IpIi8+PHRleHQgeD0iMzUiIHk9IjU1IiBmaWxsPSIjZmZmIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI5MDAiIGxldHRlci1zcGFjaW5nPSIzIj5NT1VaQTx0c3BhbiBmaWxsPSIjZWY0MDU0Ij4uPC90c3Bhbj4gV0FUQ0hMSVNUPC90ZXh0Pjx0ZXh0IHg9IjM1IiB5PSIxMjUiIGZpbGw9IiNmZjg3OTUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9ImJvbGQiIGxldHRlci1zcGFjaW5nPSIzIj5UUkFDSyDCtyBSQVRFIMK3IERJU0NPVkVSPC90ZXh0Pjx0ZXh0IHg9IjM1IiB5PSIxODAiIGZpbGw9IiNmZmYiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSI0MiIgZm9udC13ZWlnaHQ9IjkwMCI+WU9VUiBORVhUPC90ZXh0Pjx0ZXh0IHg9IjM1IiB5PSIyMjgiIGZpbGw9InVybCgjcikiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSI0MiIgZm9udC13ZWlnaHQ9IjkwMCI+T0JTRVNTSU9OLjwvdGV4dD48cmVjdCB4PSIzNSIgeT0iMjYwIiB3aWR0aD0iNTcwIiBoZWlnaHQ9IjEwNSIgcng9IjEyIiBmaWxsPSIjMTcxOTIzIiBzdHJva2U9IiM1OTJiMzkiLz48ZyBmb250LWZhbWlseT0iQXJpYWwiIGZpbGw9IiM5Mjk5YTgiIGZvbnQtc2l6ZT0iMTAiPjx0ZXh0IHg9IjU1IiB5PSIyODUiPklOIFlPVVIgTElCUkFSWTwvdGV4dD48dGV4dCB4PSIyNDUiIHk9IjI4NSI+SU4gUFJPR1JFU1M8L3RleHQ+PHRleHQgeD0iNDM1IiB5PSIyODUiPkNPTVBMRVRFRDwvdGV4dD48L2c+PGcgZm9udC1mYW1pbHk9IkFyaWFsIiBmaWxsPSIjZmZmIiBmb250LXNpemU9IjI3IiBmb250LXdlaWdodD0iYm9sZCI+PHRleHQgeD0iNTUiIHk9IjMyNSI+MjQ8L3RleHQ+PHRleHQgeD0iMjQ1IiB5PSIzMjUiPjE8L3RleHQ+PHRleHQgeD0iNDM1IiB5PSIzMjUiPjM8L3RleHQ+PC9nPjxjaXJjbGUgY3g9IjU2MCIgY3k9IjcwIiByPSI5NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTUyYjQxIiBvcGFjaXR5PSIuNSIvPjxjaXJjbGUgY3g9IjU2MCIgY3k9IjcwIiByPSI2NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTUyYjQxIiBvcGFjaXR5PSIuMyIvPjwvc3ZnPg=="
+    },
+    {
+      title: "HOW MANY FPS?",
+      text: "A frames-per-second estimator. Pick a GPU, CPU, RAM, game, resolution and preset from searchable catalogs of 80+ GPUs, 45+ CPUs and 30+ games to get an estimated average FPS and 1% lows. Results come from a simple scaling model, not real benchmarks.",
+      tech: ["HTML", "CSS", "JavaScript", "Interactive Calculator", "Responsive Design"],
+      live: "How-Many-FPS-Mouza.html",
+      frame: "#a3ff5f",
+      code: "",
+      image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iNDAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImIiPjxzdG9wIHN0b3AtY29sb3I9IiMwODBiMGEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxYzM4MjEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQwIiBoZWlnaHQ9IjQwMCIgZmlsbD0idXJsKCNiKSIvPjxjaXJjbGUgY3g9IjU0MCIgY3k9IjY1IiByPSIxNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2EzZmY1ZiIgb3BhY2l0eT0iLjIiLz48Y2lyY2xlIGN4PSI1NDAiIGN5PSI2NSIgcj0iMTAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNhM2ZmNWYiIG9wYWNpdHk9Ii4yIi8+PHRleHQgeD0iMzUiIHk9IjYyIiBmaWxsPSIjYTNmZjVmIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSJib2xkIiBsZXR0ZXItc3BhY2luZz0iNCI+TU9VWkEgTEFCPC90ZXh0Pjx0ZXh0IHg9IjM1IiB5PSIxNTUiIGZpbGw9IiNmZmYiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSI0OCIgZm9udC13ZWlnaHQ9IjkwMCI+SE9XIE1BTlk8L3RleHQ+PHRleHQgeD0iMzUiIHk9IjIxOCIgZmlsbD0iI2EzZmY1ZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjYyIiBmb250LXdlaWdodD0iOTAwIj5GUFM/PC90ZXh0PjxyZWN0IHg9IjM1IiB5PSIyNjUiIHdpZHRoPSI1NzAiIGhlaWdodD0iOTIiIHJ4PSIxNCIgZmlsbD0iIzEwMTYxMyIgc3Ryb2tlPSIjMjkzNzJkIi8+PHRleHQgeD0iNTgiIHk9IjI5OCIgZmlsbD0iIzhkOWQ5MSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEzIj5FU1RJTUFURUQgUEVSRk9STUFOQ0U8L3RleHQ+PHRleHQgeD0iNTgiIHk9IjM0MiIgZmlsbD0iI2EzZmY1ZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjM4IiBmb250LXdlaWdodD0iYm9sZCI+MTQ0IEZQUzwvdGV4dD48dGV4dCB4PSI0MzAiIHk9IjM0MCIgZmlsbD0iI2VlZjVlYiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4Ij5QQyBHQU1JTkc8L3RleHQ+PC9zdmc+"
+    },
+    {
+      title: "MOUZA PC BUILDER",
+      text: "A PC configurator with 15 component categories, searchable catalogs, live price totals, compatibility and power checks, build profiles, and copy or print export. Prices are illustrative, not live store data.",
+      tech: ["HTML", "CSS", "JavaScript", "Local Storage", "Responsive Design"],
+      live: "PC-Builder-Mouza.html",
+      frame: "#58d6ff",
+      code: "",
+      image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNjQwIDQwMCI+PHJlY3Qgd2lkdGg9IjY0MCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiMwOTBjMTEiLz48cmVjdCB4PSI0MCIgeT0iNDgiIHdpZHRoPSIzNzIiIGhlaWdodD0iMzA0IiByeD0iMTgiIGZpbGw9IiMxMTE3MjAiIHN0cm9rZT0iIzI4MzU0NSIvPjxnIGZpbGw9IiMwZDEzMWIiIHN0cm9rZT0iIzMwNDA1MiI+PHJlY3QgeD0iNjQiIHk9Ijc2IiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjQ0IiByeD0iMTAiLz48cmVjdCB4PSIyMzYiIHk9Ijc2IiB3aWR0aD0iMTUyIiBoZWlnaHQ9IjQ0IiByeD0iMTAiLz48cmVjdCB4PSI2NCIgeT0iMTM2IiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjQ0IiByeD0iMTAiLz48cmVjdCB4PSIyMzYiIHk9IjEzNiIgd2lkdGg9IjE1MiIgaGVpZ2h0PSI0NCIgcng9IjEwIi8+PHJlY3QgeD0iNjQiIHk9IjE5NiIgd2lkdGg9IjE2MCIgaGVpZ2h0PSI0NCIgcng9IjEwIi8+PHJlY3QgeD0iMjM2IiB5PSIxOTYiIHdpZHRoPSIxNTIiIGhlaWdodD0iNDQiIHJ4PSIxMCIvPjwvZz48cmVjdCB4PSI0MjgiIHk9IjQ4IiB3aWR0aD0iMTcyIiBoZWlnaHQ9IjMwNCIgcng9IjE4IiBmaWxsPSIjMTUxZTI5IiBzdHJva2U9IiMyODM1NDUiLz48dGV4dCB4PSI0NDgiIHk9Ijk2IiBmaWxsPSIjOTRhM2I0IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgbGV0dGVyLXNwYWNpbmc9IjIiPkVTVElNQVRFRCBUT1RBTDwvdGV4dD48dGV4dCB4PSI0NDgiIHk9IjE0OCIgZmlsbD0iIzU4ZDZmZiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDQiIGZvbnQtd2VpZ2h0PSI4MDAiPiQyLDA3NTwvdGV4dD48ZyBmaWxsPSIjOGFmMGM1Ij48cmVjdCB4PSI0NDgiIHk9IjE4NCIgd2lkdGg9IjEyNCIgaGVpZ2h0PSI4IiByeD0iNCIvPjxyZWN0IHg9IjQ0OCIgeT0iMjA4IiB3aWR0aD0iOTYiIGhlaWdodD0iOCIgcng9IjQiIG9wYWNpdHk9Ii42Ii8+PHJlY3QgeD0iNDQ4IiB5PSIyMzIiIHdpZHRoPSIxMTAiIGhlaWdodD0iOCIgcng9IjQiIG9wYWNpdHk9Ii40Ii8+PC9nPjx0ZXh0IHg9IjY0IiB5PSIzMTIiIGZpbGw9IiNmMmY1ZjkiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iODAwIiBsZXR0ZXItc3BhY2luZz0iMiI+TU9VWkE8dHNwYW4gZmlsbD0iIzU4ZDZmZiI+LjwvdHNwYW4+TEFCPC90ZXh0Pjwvc3ZnPg=="
+    },
+    {
+      title: "MOUZA BOOKS",
+      text: "A small online bookshop. Search the catalog, filter by what Mouadh has read, and build a cart. A ribbon marks the books he actually read, with his own rating, so his recommendations come from experience. Prices are illustrative.",
+      tech: ["HTML", "CSS", "JavaScript", "Local Storage", "Responsive Design"],
+      live: "Mouza-Books.html",
+      frame: "#8b5cf6",
+      code: "",
+      image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNjQwIDQwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMwZDExMjgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyYTE3NTIiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQwIiBoZWlnaHQ9IjQwMCIgZmlsbD0idXJsKCNiKSIvPjx0ZXh0IHg9IjM1IiB5PSI2MiIgZmlsbD0iI2M0YjVmZCIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGxldHRlci1zcGFjaW5nPSIzIj5NT1VaQSBCT09LUzwvdGV4dD48dGV4dCB4PSIzNSIgeT0iMTYwIiBmaWxsPSIjZmZmIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSI0NCIgZm9udC13ZWlnaHQ9IjcwMCI+Qm9va3MgTW91YWRoPC90ZXh0Pjx0ZXh0IHg9IjM1IiB5PSIyMTQiIGZpbGw9IiNmZmYiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjQ0IiBmb250LXdlaWdodD0iNzAwIj5hY3R1YWxseSByZWFkLjwvdGV4dD48cmVjdCB4PSI0MDAiIHk9IjEzMCIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjE5MCIgcng9IjQiIGZpbGw9IiM4YjVjZjYiLz48cmVjdCB4PSI0NTIiIHk9IjEwMCIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjIyMCIgcng9IjQiIGZpbGw9IiMyNTYzZWIiLz48cmVjdCB4PSI1MDQiIHk9IjE1MCIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjE3MCIgcng9IjQiIGZpbGw9IiNjNGI1ZmQiLz48cmVjdCB4PSI1NTYiIHk9IjEyMCIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjIwMCIgcng9IjQiIGZpbGw9IiM0YzNhOWUiLz48cGF0aCBkPSJNNDYyIDEwMHY1NGwxMS05IDExIDl2LTU0eiIgZmlsbD0iI2Y1Yjg0YiIvPjxyZWN0IHg9IjM4MCIgeT0iMzIwIiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjgiIHJ4PSI0IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMjUiLz48L3N2Zz4="
+    },
+    {
+      title: "SOLE/STATE — Sneaker Store",
+      text: "A responsive sneaker-store concept for Tunisia, featuring a 20-pair catalogue, collection filters, search and sorting, saved favorites, EU size selection, a shopping bag, product details, and a WhatsApp cash-on-delivery checkout flow. Includes a local demo admin panel for products, stock, and store settings.",
+      tech: ["HTML", "CSS", "JavaScript", "Responsive E-commerce UI", "Local Storage", "WhatsApp Integration"],
+      live: "Shoes.html",
+      frame: "#1736e0",
+      code: "",
+      image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNjQwIDQwMCI+PHJlY3Qgd2lkdGg9IjY0MCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmM2YzZjEiLzxyZWN0IHg9IjM0IiB5PSIzMiIgd2lkdGg9IjU3MiIgaGVpZ2h0PSIzMzYiIHJ4PSIxOCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZDNkM2NmIi8+PHRleHQgeD0iNjAiIHk9Ijc4IiBmaWxsPSIjMTczNmUwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI5MDAiIGxldHRlci1zcGFjaW5nPSIzIj5TT0xFL1NUQVRFPC90ZXh0Pjx0ZXh0IHg9IjYwIiB5PSIxMjAiIGZpbGw9IiMwYzBkMTIiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzNiIgZm9udC13ZWlnaHQ9IjkwMCI+VEhFIE5FVyBST1RBVElPTjwvdGV4dD48cmVjdCB4PSI2MCIgeT0iMTQ1IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjE3MCIgcng9IjEyIiBmaWxsPSIjZTllOWU2Ii8+PHBhdGggZD0iTTk1IDI1MEwxMzAgMjEwTDE4MCAyMDVMMjM1IDI0NUwyMjAgMjg1TDEwNSAyODVMMzUgMjY1WiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMTczNmUwIiBzdHJva2Utd2lkdGg9IjYiLz48cGF0aCBkPSJNMTMwIDIxMEwxNTUgMjQ1TDIyMCAyODUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE3MzZlMCIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHJlY3QgeD0iMzIwIiB5PSIxNDUiIHdpZHRoPSIyODAiIGhlaWdodD0iMTcwIiByeD0iMTIiIGZpbGw9IiNmM2YzZjEiLzxnIGZpbGw9IiMwYzBkMTIiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiI+PHRleHQgeD0iMzQ0IiB5PSIxODgiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSI3MDAiPkNPTExFQ1RJT048L3RleHQ+PHRleHQgeD0iMzQ0IiB5PSIyMjgiIGZvbnQtc2l6ZT0iMzQiIGZvbnQtd2VpZ2h0PSI5MDAiPjIwIFBBSVJTPC90ZXh0Pjx0ZXh0IHg9IjM0NCIgeT0iMjYwIiBmb250LXNpemU9IjEyIj5TVE9S0Ug4oCiIFNFQVJDSCDigKIgQ0FSVDwvdGV4dD48L2c+PHJlY3QgeD0iNjAiIHk9IjMzMCIgd2lkdGg9IjE0MCIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iIzE3MzZlMCIvPjx0ZXh0IHg9IjIxMCIgeT0iMzM2IiBmaWxsPSIjNTg1YTY2IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTAiPkZPT1RXRUFSLiBGT1IgRVZFUlkgbW9WRTwvdGV4dD48L3N2Zz4="
+    },
+    {
+      title: "CLIFF HOUSE — Saltline Builders",
+      text: "A scroll-driven concept site for a coastal custom-home builder. The hero builds a clifftop villa as you scroll, followed by a 3D project gallery, four build stages and a closing band, from first survey to handover. Figures are illustrative.",
+      tech: ["HTML", "CSS", "JavaScript", "Canvas", "Scroll Animation", "Responsive Design"],
+      live: "cliff-house-build.html",
+      frame: "#C07A58",
+      code: "",
+      image: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNjQwIDQwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJzIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRURFM0Q4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRDZFMEU1Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjY0MCIgaGVpZ2h0PSI0MDAiIGZpbGw9InVybCgjcykiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMTgiIHI9IjM0IiBmaWxsPSIjRjJFRUU4IiBvcGFjaXR5PSIuODUiLz48cmVjdCB5PSIyNjIiIHdpZHRoPSI2NDAiIGhlaWdodD0iMTM4IiBmaWxsPSIjQjdDN0NGIi8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjJFRUU4IiBzdHJva2Utb3BhY2l0eT0iLjU1IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTIwIDI5MmMyMC02IDMwIDYgNTAgMHMzMC02IDUwIDAgMzAgNiA1MCAwIDMwLTYgNTAgMCIvPjxwYXRoIGQ9Ik02MCAzMzJjMjAtNiAzMCA2IDUwIDBzMzAtNiA1MCAwIDMwIDYgNTAgMCIvPjwvZz48cGF0aCBkPSJNMzMwIDQwMFYyNTJsMzAtNDZoMjgwdjE5NHoiIGZpbGw9IiMyQTIxMUIiLz48cGF0aCBkPSJNMzYwIDIwNmgyODB2MTRIMzUweiIgZmlsbD0iIzE1MTIwRiIgb3BhY2l0eT0iLjUiLz48cmVjdCB4PSIzOTQiIHk9IjE2NCIgd2lkdGg9IjE4MiIgaGVpZ2h0PSI1IiBmaWxsPSIjMTUxMjBGIi8+PHJlY3QgeD0iNDAwIiB5PSIxNjkiIHdpZHRoPSIxNzAiIGhlaWdodD0iMzciIGZpbGw9IiNGMkVFRTgiLz48cmVjdCB4PSI0MjQiIHk9IjEzNCIgd2lkdGg9IjEyMiIgaGVpZ2h0PSI1IiBmaWxsPSIjMTUxMjBGIi8+PHJlY3QgeD0iNDMwIiB5PSIxMzkiIHdpZHRoPSIxMTAiIGhlaWdodD0iMzAiIGZpbGw9IiNFREUzRDgiLz48cmVjdCB4PSI0MTIiIHk9IjE3OCIgd2lkdGg9IjcwIiBoZWlnaHQ9IjIyIiBmaWxsPSIjQzA3QTU4Ii8+PHJlY3QgeD0iNDkyIiB5PSIxNzgiIHdpZHRoPSI2MCIgaGVpZ2h0PSIyMiIgZmlsbD0iIzJBMjExQiIgb3BhY2l0eT0iLjg1Ii8+PHJlY3QgeD0iNDQwIiB5PSIxNDciIHdpZHRoPSI5MCIgaGVpZ2h0PSIxNiIgZmlsbD0iI0MwN0E1OCIgb3BhY2l0eT0iLjgiLz48cGF0aCBkPSJNMzYgNDhjMy01IDUtNSA4IDBzNSA1IDggMCA1LTUgOCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiMyQTIxMUIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+",
+    },
+  ],
+  philosophy: [
+    "Curiosity is the beginning of everything.",
+    "Learn continuously. Think independently.",
+    "Your future is built through what you do today."
+  ]
+};
+
+/* ============ RENDER ============ */
+(function(){
+  const C = CONFIG, $ = s => document.querySelector(s);
+  const set = (s, h) => { $(s).innerHTML = h; };
+  const nav = ["Home:home","About:about","Journey:journey","Skills:skills","Interests:interests","Writer:writer","Projects:projects","Guestbook:guestbook","Contact:contact"];
+  set("#menu", nav.map((n,i) => { const [l,id]=n.split(":"); return `<a class="l${i?"":" on"}" href="#${id}">${l}</a>`; }).join(""));
+
+  set("#h-loc", C.heroLocation);
+  set("#h-name", C.name.map(n => `<span>${n.toUpperCase()}</span>`).join(""));
+  set("#h-tag", C.headline.join("<br>"));
+  set("#h-sub", C.support);
+  const link = s => s.url ? `href="${s.url}" target="_blank" rel="noopener"` : `href="#contact"`;
+  set("#h-icons", C.socials.map(s => `<a ${link(s)} aria-label="${s.label}${s.url?"":" (add your link in Contact)"}"><i data-lucide="${s.icon}"></i></a>`).join("")
+    + `<a href="#contact" aria-label="Contact"><i data-lucide="mail"></i></a>`);
+
+  const A = C.about;
+  set("#about-body", `<p class="big">${A.big}</p>` + A.paragraphs.map(p=>`<p>${p}</p>`).join("")
+    + `<div class="langs">` + A.languages.map(l=>`<span><i data-lucide="globe-2"></i>${l.name}${l.note?` <em>${l.note}</em>`:""}</span>`).join("") + `</div>`);
+
+  set("#tl", C.timeline.map((t,i)=>`<div class="step${i===0?" open":""}"><h3><button type="button" aria-expanded="${i===0}" aria-controls="tb${i}"><span><span class="when">${t.when}</span><span class="t">${t.title}</span></span><i data-lucide="plus"></i></button></h3><div class="body" id="tb${i}"><div><p>${t.text}</p></div></div></div>`).join(""));
+  document.querySelectorAll(".step button").forEach(b => b.addEventListener("click", () => {
+    const st = b.closest(".step"), open = !st.classList.contains("open");
+    st.classList.toggle("open", open); b.setAttribute("aria-expanded", open);
+  }));
+
+  set("#skills-grid", C.skills.map(s=>`<article class="sk rev${s.wide?" wide":""}"><div class="ico"><i data-lucide="${s.icon}"></i></div><h3>${s.name}</h3><p>${s.text}</p></article>`).join(""));
+
+  const art = {
+    arcs:`<g fill="none" stroke="#c4b5fd" stroke-opacity=".45"><circle cx="250" cy="200" r="60"/><circle cx="250" cy="200" r="110"/><circle cx="250" cy="200" r="160"/><circle cx="250" cy="200" r="210"/></g><circle cx="250" cy="200" r="34" fill="url(#gb)"/>`,
+    grid:`<g fill="none" stroke="#93c5fd" stroke-opacity=".3"><path d="M0 300 L250 160 L500 300M0 340 L250 200 L500 340M0 380 L250 240 L500 380M120 400 L250 160M250 400V160M380 400L250 160"/></g><rect x="195" y="90" width="110" height="110" rx="20" fill="url(#gb)" transform="rotate(12 250 145)"/>`,
+    orbit:`<g fill="none" stroke="#c4b5fd" stroke-opacity=".4"><ellipse cx="250" cy="200" rx="200" ry="70"/><ellipse cx="250" cy="200" rx="200" ry="70" transform="rotate(60 250 200)"/><ellipse cx="250" cy="200" rx="200" ry="70" transform="rotate(120 250 200)"/></g><circle cx="250" cy="200" r="42" fill="url(#gb)"/><circle cx="450" cy="200" r="7" fill="#93c5fd"/><circle cx="150" cy="113" r="6" fill="#c4b5fd"/>`,
+    bars:`<g fill="url(#gb)"><rect x="80" y="260" width="60" height="100" rx="14" opacity=".4"/><rect x="160" y="220" width="60" height="140" rx="14" opacity=".55"/><rect x="240" y="170" width="60" height="190" rx="14" opacity=".75"/><rect x="320" y="110" width="60" height="250" rx="14"/></g><path d="M70 330 L400 70" stroke="#c4b5fd" stroke-opacity=".5" fill="none" stroke-dasharray="6 8"/>`,
+    frame:`<rect x="70" y="70" width="360" height="260" rx="22" fill="none" stroke="#c4b5fd" stroke-opacity=".5"/><circle cx="330" cy="150" r="46" fill="url(#gb)"/><path d="M70 300 C150 230 210 290 280 240 S400 250 430 280 V330 H70Z" fill="#08080d" opacity=".7"/><path d="M110 330 L170 210 L230 330Z" fill="#141a3a" stroke="#8b5cf6" stroke-opacity=".5"/>`
+  };
+  set("#int-list", C.interests.map(it=>`<article class="int rev"><div class="art"><svg class="a" viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="500" height="400" fill="url(#gd)"/><circle cx="90" cy="60" r="140" fill="#8b5cf6" opacity=".18"/><circle cx="440" cy="360" r="160" fill="#2563eb" opacity=".2"/>${art[it.art]}</svg></div><div><h3><i data-lucide="${it.icon}"></i>${it.title}</h3><p class="quote">${it.quote}</p><p>${it.text}</p><ul class="tags">${it.tags.map(t=>`<li>${t}</li>`).join("")}</ul></div></article>`).join(""));
+
+
+
+  set("#pj-grid", C.projects.map((p,i)=>`<article class="pj rev"><div class="shot">${p.image?`<img src="${p.image}" alt="${p.title} project preview" loading="lazy" decoding="async">`:`<svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="640" height="400" fill="url(#gd)"/></svg>`}<span class="badge">Featured project</span></div><div class="txt"><h3>${p.title}</h3><p>${p.text}</p><ul class="tags">${p.tech.map(t=>`<li>${t}</li>`).join("")}</ul><div class="pl">${p.live?`<a href="${p.live}" target="_blank" rel="noopener"><i data-lucide="external-link"></i>Open project</a>`:""}${p.code?`<a href="${p.code}" target="_blank" rel="noopener"><i data-lucide="code-2"></i>Code</a>`:""}</div></div></article>`).join(""));
+
+  set("#stm", C.philosophy.map(s=>`<p class="rev">${s}</p>`).join(""));
+
+  set("#cards", `<a class="cc" href="mailto:${C.email}"><i data-lucide="mail"></i><small>Email</small><b>${C.email}</b></a>`);
+  set("#soc", C.socials.map(s=> s.url ? `<a href="${s.url}" target="_blank" rel="noopener"><i data-lucide="${s.icon}"></i>${s.label}</a>` : `<span title="Add your link in CONFIG"><i data-lucide="${s.icon}"></i>${s.label} · coming soon</span>`).join(""));
+  set("#foot", `© ${new Date().getFullYear()} ${C.name.join(" ")}. Always becoming.`);
+
+  /* ============ LANGUAGE SUPPORT ============ */
+  const I18N = {
+    en: {
+      nav:["Home","About","Journey","Skills","Interests","Writer","Projects","Guestbook","Contact"],
+      skip:"Skip to content", navAria:"Main navigation", menuAria:"Toggle menu",
+      headline:[], support:"",
+      explore:"Explore my world", discover:"Discover my journey", chips:["Learning","Thinking","Becoming"],
+      aboutTitle:"Beyond the screen.", aboutBig:"I’m a Computer Science student from Tunisia. Technology, programming, philosophy and personal development are my hobbies, which my friends politely call “a lot.”",
+      aboutParas:["I’m constantly exploring new ideas, learning new skills and building toward bigger ambitions. I want to understand how things work, whether that’s a program, a person, or the world around me. (People still have the worst documentation.)","Computer Science gave me a way to turn curiosity into something I can build. Philosophy and psychology keep me asking better questions about why people think and act the way they do. Coincidentally, this is also how I debug at 2 a.m.","Looking ahead, I’m drawn to languages and international opportunities, especially studying in Spain. I’m not finished yet, and that’s the point. Version 1.0 is a myth anyway."],
+      journeyTitle:"My journey.", journeySub:"A path still being written. Select a step to read more.",
+      timeline:[ ["Foundation","Tunisian Bac Informatique","My Baccalaureate in Computer Science was where programming, logic and databases first became real for me."],["Now","University: Computer Science","I’m currently a Computer Science student, strengthening my fundamentals and learning how to think like an engineer."],["Ongoing","Learning to program","Python, PyQt5, web technologies, PHP and MySQL. I learn by building small things and getting stuck on purpose."],["Ambition","Studying in Spain","I’m interested in studying in Spain. It would combine my academic goals with a language and culture I love."],["Always","Technical and language skills","Every week I try to improve both: better code, better Spanish, and clearer thinking."] ],
+      skillsTitle:"What I’m learning.", skillsSub:"These are the tools I’m exploring right now. I’m a student, so this list will keep growing.", skillsNote:"Learning in progress. No ratings, just curiosity.", skillNames:["Python","PyQt5","JavaScript","HTML","CSS","PHP","MySQL","Algorithms & problem solving"], skillTexts:["Logic, scripts and small programs.","Desktop interfaces in Python.","Making web pages interactive.","Structure and meaning for the web.","Layout, style and motion.","Server-side basics.","Designing and querying data.","Breaking big problems into clear steps."],
+      interestsTitle:"Beyond technology.", interestsSub:"The things that shape how I think, long before I open an editor.",
+      interests:[ ["Philosophy & Thinking","Questions matter more than answers.","Books, ideas, human behavior and psychology. I like understanding why people think the way they do, including myself.",["Books","Philosophy","Psychology","Human behavior"]],["Gaming & Technology","Play, build, understand.","PC gaming, hardware and gaming culture. It’s where my love for technology started, and it still fuels my curiosity.",["PC gaming","Hardware","Gaming culture","Digital tech"]],["Languages & Culture","Another language, another way to think.","I speak Arabic, French and English, and I’m learning Spanish, especially the Spanish of Spain. Languages are my bridge to the wider world.",["Arabic","French","English","Spanish (learning)"]],["Sport & Discipline","Discipline is a form of self-respect.","Fitness and strength training teach me patience and consistency, the same habits I want in my work and my life.",["Fitness","Strength training","Consistency"]],["Cinema & Stories","Great characters are great teachers.","Game of Thrones, Breaking Bad, Vikings. I’m fascinated by complex characters, power, choices and consequences.",["Game of Thrones","Breaking Bad","Vikings","Characters"]] ],
+      writerTitle:"My Favourite Writer.", writerSub:"A writer whose work leaves a lasting impression.", writerCaption:"Portrait by Vasily Perov, 1872 ·", publicDomain:"Public domain image",
+      projectsTitle:"Projects.", projectsSub:"A space for real work, added as each project is ready.", projectsEmpty:"I’m currently building and documenting projects. This section will be updated when each one is ready to share.",
+      philosophyTitle:"Always moving forward.", philosophy:["Curiosity is the beginning of everything.","Learn continuously. Think independently.","Your future is built through what you do today."],
+      contactTitle:"Your move.", contactSub:"Questions, ideas, collabs, or a dramatic review of this site? Email me. I reply faster than my code compiles on the first try, which is admittedly a low bar.", email:"Email", comingSoon:"coming soon", addLink:"Add your link in CONFIG", footer:"Handcrafted by Mouadh, assembled with uncle CLAUDE, powered by stubbornness. No semicolons were harmed.", rated:"Rated", outOf:"out of"
+    },
+    fr: {
+      nav:["Accueil","À propos","Parcours","Compétences","Centres d’intérêt","Auteur","Projets","Livre d’or","Contact"],
+      skip:"Aller au contenu", navAria:"Navigation principale", menuAria:"Ouvrir le menu",
+      headline:[], support:"",
+      explore:"Explorer mon univers", discover:"Découvrir mon parcours", chips:["Apprendre","Réfléchir","Évoluer"],
+      aboutTitle:"Au-delà de l’écran.", aboutBig:"Je suis étudiant en informatique en Tunisie, intéressé par la technologie, la programmation, la philosophie et le développement personnel.",
+      aboutParas:["J’explore constamment de nouvelles idées, j’apprends de nouvelles compétences et je vise des objectifs plus ambitieux. Je veux comprendre comment les choses fonctionnent : un programme, une personne ou le monde qui nous entoure.","L’informatique m’a permis de transformer ma curiosité en quelque chose que je peux construire. La philosophie et la psychologie m’aident à mieux comprendre pourquoi les gens pensent et agissent comme ils le font.","Je m’intéresse aux langues et aux opportunités internationales, notamment aux études en Espagne. Mon parcours n’est pas terminé, et c’est justement le but."],
+      journeyTitle:"Mon parcours.", journeySub:"Un chemin qui continue de s’écrire. Sélectionnez une étape pour en savoir plus.",
+      timeline:[["Départ","Baccalauréat informatique tunisien","Mon baccalauréat en informatique m’a permis de découvrir concrètement la programmation, la logique et les bases de données."],["Aujourd’hui","Université : informatique","Je suis actuellement étudiant en informatique et je renforce mes bases tout en apprenant à réfléchir comme un ingénieur."],["En cours","Apprendre à programmer","Python, PyQt5, technologies web, PHP et MySQL. J’apprends en créant de petits projets et en relevant des défis."],["Ambition","Étudier en Espagne","J’aimerais étudier en Espagne. Ce projet réunirait mes objectifs académiques et une langue et une culture que j’apprécie."],["Toujours","Compétences techniques et linguistiques","Chaque semaine, j’essaie de progresser : mieux coder, améliorer mon espagnol et penser plus clairement."]],
+      skillsTitle:"Ce que j’apprends.", skillsSub:"Voici les outils que j’explore actuellement. Je suis étudiant, cette liste va donc continuer à grandir.", skillsNote:"Apprentissage en cours. Pas de notes, juste de la curiosité.", skillNames:["Python","PyQt5","JavaScript","HTML","CSS","PHP","MySQL","Algorithmique et résolution de problèmes"], skillTexts:["Logique, scripts et petits programmes.","Interfaces de bureau en Python.","Rendre les pages web interactives.","Structure et sens du web.","Mise en page, style et mouvement.","Bases du développement côté serveur.","Concevoir et interroger des bases de données.","Décomposer les grands problèmes en étapes simples."],
+      interestsTitle:"Au-delà de la technologie.", interestsSub:"Les choses qui façonnent ma façon de penser, bien avant d’ouvrir un éditeur.",
+      interests:[["Philosophie et réflexion","Les questions comptent plus que les réponses.","Livres, idées, comportement humain et psychologie. J’aime comprendre pourquoi les gens pensent comme ils le font, moi compris.",["Livres","Philosophie","Psychologie","Comportement humain"]],["Jeux vidéo et technologie","Jouer, créer, comprendre.","Jeux sur PC, matériel informatique et culture gaming. C’est là qu’a commencé mon intérêt pour la technologie, et il nourrit toujours ma curiosité.",["Jeux PC","Matériel","Culture gaming","Technologie numérique"]],["Langues et cultures","Une autre langue, une autre façon de penser.","Je parle arabe, français et anglais, et j’apprends l’espagnol, surtout celui d’Espagne. Les langues me relient au monde.",["Arabe","Français","Anglais","Espagnol (en cours)"]],["Sport et discipline","La discipline est une forme de respect de soi.","Le fitness et la musculation m’apprennent la patience et la régularité, des habitudes que je veux aussi dans mon travail et ma vie.",["Fitness","Musculation","Régularité"]],["Cinéma et récits","Les grands personnages sont de grands professeurs.","Game of Thrones, Breaking Bad, Vikings. Les personnages complexes, le pouvoir, les choix et leurs conséquences me fascinent.",["Game of Thrones","Breaking Bad","Vikings","Personnages"]]],
+      writerTitle:"Mon écrivain préféré.", writerSub:"Un écrivain dont les œuvres laissent une impression durable.", writerCaption:"Portrait par Vassili Perov, 1872 ·", publicDomain:"Image du domaine public",
+      projectsTitle:"Projets.", projectsSub:"Un espace pour présenter de vrais projets, dès qu’ils seront prêts.", projectsEmpty:"Je construis et documente actuellement mes projets. Cette section sera mise à jour lorsque chacun sera prêt à être présenté.",
+      philosophyTitle:"Toujours en devenir.", philosophy:["La curiosité est le commencement de tout.","Apprendre sans cesse. Penser librement.","Ton avenir se construit par ce que tu fais aujourd’hui."],
+      contactTitle:"Restons en contact.", contactSub:"Pour toute question, idée ou discussion, le meilleur moyen de me contacter est par e-mail.", email:"E-mail", comingSoon:"bientôt disponible", addLink:"Ajoutez votre lien dans CONFIG", footer:"Toujours en devenir.", rated:"Note", outOf:"sur"
+    },
+    es: {
+      nav:["Inicio","Sobre mí","Trayectoria","Habilidades","Intereses","Escritor","Proyectos","Libro de visitas","Contacto"],
+      skip:"Ir al contenido", navAria:"Navegación principal", menuAria:"Abrir menú",
+      headline:[], support:"",
+      explore:"Explora mi mundo", discover:"Descubre mi trayectoria", chips:["Aprender","Pensar","Evolucionar"],
+      aboutTitle:"Más allá de la pantalla.", aboutBig:"Soy estudiante de Informática en Túnez y me interesan la tecnología, la programación, la filosofía y el desarrollo personal.",
+      aboutParas:["Siempre estoy explorando nuevas ideas, aprendiendo habilidades y persiguiendo objetivos más ambiciosos. Quiero entender cómo funcionan las cosas: un programa, una persona o el mundo que nos rodea.","La informática me dio una forma de convertir la curiosidad en algo que puedo construir. La filosofía y la psicología me ayudan a hacer mejores preguntas sobre por qué las personas piensan y actúan como lo hacen.","Me interesan los idiomas y las oportunidades internacionales, especialmente estudiar en España. Mi camino aún no ha terminado, y esa es precisamente la idea."],
+      journeyTitle:"Mi trayectoria.", journeySub:"Un camino que sigue escribiéndose. Selecciona una etapa para leer más.",
+      timeline:[["Comienzos","Bachillerato tunecino de Informática","Mi bachillerato de Informática fue donde la programación, la lógica y las bases de datos se hicieron realidad para mí."],["Ahora","Universidad: Informática","Actualmente estudio Informática y estoy reforzando mis fundamentos y aprendiendo a pensar como un ingeniero."],["En curso","Aprender a programar","Python, PyQt5, tecnologías web, PHP y MySQL. Aprendo creando pequeños proyectos y afrontando retos."],["Ambición","Estudiar en España","Me interesa estudiar en España. Sería una combinación de mis objetivos académicos y una lengua y cultura que me encantan."],["Siempre","Habilidades técnicas e idiomas","Cada semana intento mejorar: programar mejor, avanzar en español y pensar con más claridad."]],
+      skillsTitle:"Lo que estoy aprendiendo.", skillsSub:"Estas son las herramientas que estoy explorando ahora. Soy estudiante, así que esta lista seguirá creciendo.", skillsNote:"Aprendizaje en curso. Sin notas, solo curiosidad.", skillNames:["Python","PyQt5","JavaScript","HTML","CSS","PHP","MySQL","Algoritmos y resolución de problemas"], skillTexts:["Lógica, scripts y pequeños programas.","Interfaces de escritorio con Python.","Crear páginas web interactivas.","Estructura y significado para la web.","Diseño, estilo y movimiento.","Fundamentos del desarrollo del servidor.","Diseñar y consultar bases de datos.","Dividir problemas grandes en pasos claros."],
+      interestsTitle:"Más allá de la tecnología.", interestsSub:"Las cosas que dan forma a mi manera de pensar, mucho antes de abrir un editor.",
+      interests:[["Filosofía y pensamiento","Las preguntas importan más que las respuestas.","Libros, ideas, comportamiento humano y psicología. Me gusta entender por qué las personas piensan como lo hacen, incluido yo mismo.",["Libros","Filosofía","Psicología","Comportamiento humano"]],["Videojuegos y tecnología","Jugar, crear, comprender.","Juegos de PC, hardware y cultura gamer. Ahí empezó mi pasión por la tecnología y todavía alimenta mi curiosidad.",["Juegos de PC","Hardware","Cultura gaming","Tecnología digital"]],["Idiomas y cultura","Otro idioma, otra forma de pensar.","Hablo árabe, francés e inglés, y estoy aprendiendo español, especialmente el de España. Los idiomas son mi puente al mundo.",["Árabe","Francés","Inglés","Español (aprendiendo)"]],["Deporte y disciplina","La disciplina es una forma de respeto propio.","El fitness y el entrenamiento de fuerza me enseñan paciencia y constancia, hábitos que también quiero en mi trabajo y mi vida.",["Fitness","Fuerza","Constancia"]],["Cine e historias","Los grandes personajes son grandes maestros.","Game of Thrones, Breaking Bad, Vikings. Me fascinan los personajes complejos, el poder, las decisiones y sus consecuencias.",["Game of Thrones","Breaking Bad","Vikings","Personajes"]]],
+      writerTitle:"Mi escritor favorito.", writerSub:"Un escritor cuyas obras dejan una impresión duradera.", writerCaption:"Retrato de Vasili Perov, 1872 ·", publicDomain:"Imagen de dominio público",
+      projectsTitle:"Proyectos.", projectsSub:"Un espacio para mostrar proyectos reales cuando estén listos.", projectsEmpty:"Ahora estoy creando y documentando proyectos. Actualizaré esta sección cuando cada uno esté listo para compartirlo.",
+      philosophyTitle:"Siempre evolucionando.", philosophy:["La curiosidad es el principio de todo.","Aprender continuamente. Pensar por cuenta propia.","Tu futuro se construye con lo que haces hoy."],
+      contactTitle:"Conectemos.", contactSub:"Para preguntas, ideas o una conversación, la mejor forma de contactarme es por correo electrónico.", email:"Correo", comingSoon:"próximamente", addLink:"Añade tu enlace en CONFIG", footer:"Siempre evolucionando.", rated:"Valorado", outOf:"de"
+    }
+  };
+
+  // Keep the reveal observer available so newly-rendered translated elements
+  // are observed after every language change.
+  let revealObserver = null;
+
+  function applyLanguage(lang){
+    const T=I18N[lang]||I18N.en, rtl=false;
+    document.documentElement.lang=lang; document.documentElement.dir=rtl?"rtl":"ltr";
+    document.title=lang==="fr"?"Mouadh Zayani — Étudiant & Penseur":lang==="es"?"Mouadh Zayani — Estudiante y Pensador":"Mouadh Zayani — Student & Thinker";
+    const descriptions={en:"Mouadh Zayani: Computer Science student from Tunisia. Building my future, one project at a time.",fr:"Mouadh Zayani : étudiant en informatique en Tunisie. Je construis mon avenir, un projet à la fois.",es:"Mouadh Zayani: estudiante de informática de Túnez. Construyendo mi futuro, proyecto a proyecto."};
+    document.querySelector('meta[name="description"]').content=descriptions[lang];
+    const locationNames={en:"Tunisia",fr:"Tunisie",es:"Túnez"};
+    $("#h-loc").textContent=locationNames[lang];
+    document.querySelector(".skip").textContent=T.skip;
+    $("#nav").setAttribute("aria-label",T.navAria); $("#burger").setAttribute("aria-label",T.menuAria);
+    $("#language-switch").setAttribute("aria-label",({en:"Choose language",fr:"Choisir la langue",es:"Elegir idioma"})[lang]);
+    set("#menu",nav.map((n,i)=>{const id=n.split(":")[1];return `<a class="l${i?"":" on"}" href="#${id}">${T.nav[i]}</a>`;}).join(""));
+    set("#h-tag",T.headline.join("<br>")); set("#h-sub",T.support);
+    const cta=document.querySelectorAll(".cta a"); cta[0].childNodes[0].textContent=T.explore+" "; cta[1].textContent=T.discover;
+    document.querySelectorAll(".chip").forEach((el,i)=>{const icon=el.querySelector("svg,i");el.textContent="";el.append(icon,T.chips[i]);});
+    document.querySelector("#about h2").textContent=T.aboutTitle;
+    const languageNames={en:["Arabic","French","English","Spanish"],fr:["Arabe","Français","Anglais","Espagnol"],es:["Árabe","Francés","Inglés","Español"]};
+    set("#about-body",`<p class="big">${T.aboutBig}</p>`+T.aboutParas.map(p=>`<p>${p}</p>`).join("")+`<div class="langs">`+C.about.languages.map((l,i)=>`<span><i data-lucide="globe-2"></i>${languageNames[lang][i]}${l.note?` <em>${lang==="fr"?"en cours":lang==="es"?"aprendiendo":"learning"}</em>`:""}</span>`).join("")+`</div>`);
+    const sections=[ ["#journey h2",T.journeyTitle],["#journey .sub",T.journeySub],["#skills h2",T.skillsTitle],["#skills .sub",T.skillsSub],["#skills .note",T.skillsNote],["#interests h2",T.interestsTitle],["#interests .sub",T.interestsSub],["#writer h2",T.writerTitle],["#writer .sub",T.writerSub],["#projects h2",T.projectsTitle],["#projects .sub",T.projectsSub],["#guestbook h2",({en:"Say hello.",fr:"Laissez votre trace.",es:"Deja tu huella."})[lang]],["#guestbook .sub",({en:"A little space for visitors to say hello, share a thought, or leave a message for the next person.",fr:"Un espace pour saluer, partager une pensée ou laisser un message aux prochains visiteurs.",es:"Un espacio para saludar, compartir una idea o dejar un mensaje a los próximos visitantes."})[lang]],["#philosophy h2",T.philosophyTitle],["#contact h2",T.contactTitle],["#contact .sub",T.contactSub]];
+    sections.forEach(([sel,val])=>{const el=$(sel);if(el)el.textContent=val;});
+    set("#tl",T.timeline.map((t,i)=>`<div class="step${i===0?" open":""}"><h3><button type="button" aria-expanded="${i===0}" aria-controls="tb${i}"><span><span class="when">${t[0]}</span><span class="t">${t[1]}</span></span><i data-lucide="plus"></i></button></h3><div class="body" id="tb${i}"><div><p>${t[2]}</p></div></div></div>`).join(""));
+    document.querySelectorAll(".step button").forEach(b=>b.addEventListener("click",()=>{const st=b.closest(".step"),open=!st.classList.contains("open");st.classList.toggle("open",open);b.setAttribute("aria-expanded",open);}));
+    set("#skills-grid",C.skills.map((sk,i)=>`<article class="sk rev${sk.wide?" wide":""}"><div class="ico"><i data-lucide="${sk.icon}"></i></div><h3>${T.skillNames[i]}</h3><p>${T.skillTexts[i]}</p></article>`).join(""));
+    const art={arcs:`<g fill="none" stroke="#c4b5fd" stroke-opacity=".45"><circle cx="250" cy="200" r="60"/><circle cx="250" cy="200" r="110"/><circle cx="250" cy="200" r="160"/><circle cx="250" cy="200" r="210"/></g><circle cx="250" cy="200" r="34" fill="url(#gb)"/>`,grid:`<g fill="none" stroke="#93c5fd" stroke-opacity=".3"><path d="M0 300 L250 160 L500 300M0 340 L250 200 L500 340M0 380 L250 240 L500 380M120 400 L250 160M250 400V160M380 400L250 160"/></g><rect x="195" y="90" width="110" height="110" rx="20" fill="url(#gb)" transform="rotate(12 250 145)"/>`,orbit:`<g fill="none" stroke="#c4b5fd" stroke-opacity=".4"><ellipse cx="250" cy="200" rx="200" ry="70"/><ellipse cx="250" cy="200" rx="200" ry="70" transform="rotate(60 250 200)"/><ellipse cx="250" cy="200" rx="200" ry="70" transform="rotate(120 250 200)"/></g><circle cx="250" cy="200" r="42" fill="url(#gb)"/>`,bars:`<g fill="url(#gb)"><rect x="80" y="260" width="60" height="100" rx="14" opacity=".4"/><rect x="160" y="220" width="60" height="140" rx="14" opacity=".55"/><rect x="240" y="170" width="60" height="190" rx="14" opacity=".75"/><rect x="320" y="110" width="60" height="250" rx="14"/></g>`,frame:`<rect x="70" y="70" width="360" height="260" rx="22" fill="none" stroke="#c4b5fd" stroke-opacity=".5"/><circle cx="330" cy="150" r="46" fill="url(#gb)"/><path d="M70 300 C150 230 210 290 280 240 S400 250 430 280 V330 H70Z" fill="#08080d" opacity=".7"/>`};
+    set("#int-list",C.interests.map((it,i)=>{const d=T.interests[i];return `<article class="int rev"><div class="art"><svg class="a" viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="500" height="400" fill="url(#gd)"/><circle cx="90" cy="60" r="140" fill="#8b5cf6" opacity=".18"/><circle cx="440" cy="360" r="160" fill="#2563eb" opacity=".2"/>${art[it.art]}</svg></div><div><h3><i data-lucide="${it.icon}"></i>${d[0]}</h3><p class="quote">${d[1]}</p><p>${d[2]}</p><ul class="tags">${d[3].map(tag=>`<li>${tag}</li>`).join("")}</ul></div></article>`;}).join(""));
+    document.querySelector(".writer-caption").innerHTML=`${T.writerCaption} <a href="https://commons.wikimedia.org/wiki/File:Dostoevsky_1872.jpg" target="_blank" rel="noopener">${T.publicDomain}</a>`;
+    document.querySelector(".writer-portrait").alt=({en:"Portrait of Fyodor Dostoevsky, painted by Vasily Perov in 1872",fr:"Portrait de Fiodor Dostoïevski, peint par Vassili Perov en 1872",es:"Retrato de Fiódor Dostoyevski, pintado por Vasili Perov en 1872"})[lang];
+    set("#pj-grid", C.projects.length ? C.projects.map((pr,i)=>`<article class="pj rev"><div class="shot">${pr.image?`<img src="${pr.image}" alt="${pr.title} project preview" loading="lazy" decoding="async">`:`<svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="640" height="400" fill="url(#gd)"/></svg>`}<span class="badge">Featured project</span></div><div class="txt"><h3>${pr.title}</h3><p>${pr.text}</p><ul class="tags">${pr.tech.map(tag=>`<li>${tag}</li>`).join("")}</ul><div class="pl">${pr.live?`<a href="${pr.live}" target="_blank" rel="noopener noreferrer"><i data-lucide="external-link"></i>Open project</a>`:""}${pr.code?`<a href="${pr.code}" target="_blank" rel="noopener noreferrer"><i data-lucide="code-2"></i>Code</a>`:""}</div></div></article>`).join("") : `<article class="project-empty rev"><div class="ico"><i data-lucide="code-2"></i></div><h3>${T.projectsTitle}</h3><p>${T.projectsEmpty}</p></article>`);
+    set("#stm",T.philosophy.map(st=>`<p class="rev">${st}</p>`).join(""));
+    const contactLabel=document.querySelector("#cards .cc small"); if(contactLabel) contactLabel.textContent=T.email;
+    set("#soc",C.socials.map(s=>s.url?`<a href="${s.url}" target="_blank" rel="noopener"><i data-lucide="${s.icon}"></i>${s.label}</a>`:`<span title="${T.addLink}"><i data-lucide="${s.icon}"></i>${s.label} · ${T.comingSoon}</span>`).join(""));
+    set("#foot",`© ${new Date().getFullYear()} ${C.name.join(" ")}. ${T.footer}`);
+    if(window.lucide)lucide.createIcons();
+
+    // Re-observe elements recreated by the language renderer.
+    const translatedRevealItems = [...document.querySelectorAll(".rev:not(.vis)")];
+    if (revealObserver) {
+      translatedRevealItems.forEach((el, i) => {
+        el.style.transitionDelay = (i % 3) * 70 + "ms";
+        revealObserver.observe(el);
+      });
+    } else {
+      translatedRevealItems.forEach(el => el.classList.add("vis"));
+    }
+
+    const currentLinks = [...document.querySelectorAll(".nav a.l")];
+    const currentSection = [...document.querySelectorAll("main section[id]")].find(sec => {
+      const r = sec.getBoundingClientRect();
+      return r.top < innerHeight * .55 && r.bottom > innerHeight * .45;
+    });
+    currentLinks.forEach(a => {
+      const active = !!currentSection && a.getAttribute("href") === "#" + currentSection.id;
+      a.classList.toggle("on", active);
+      if (active) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+  }
+  // Persistent light/dark theme preference.
+  const themeToggle = $("#theme-toggle");
+  const setTheme = theme => {
+    const next = theme === "light" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    const lightActive = next === "light";
+    themeToggle.setAttribute("aria-label", lightActive ? "Switch to dark theme" : "Switch to light theme");
+    themeToggle.setAttribute("title", lightActive ? "Switch to dark theme" : "Switch to light theme");
+    themeToggle.innerHTML = `<i data-lucide="${lightActive ? "moon" : "sun"}"></i><span class="theme-label">${lightActive ? "Dark" : "Light"}</span>`;
+    if (window.lucide) lucide.createIcons();
+    try { localStorage.setItem("mouadhPortfolioTheme", next); } catch (e) {}
+  };
+  let savedTheme = "dark";
+  try { savedTheme = localStorage.getItem("mouadhPortfolioTheme") || "dark"; } catch (e) {}
+  setTheme(savedTheme);
+  themeToggle.addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light"));
+
+  const languageSwitch=$("#language-switch");
+  let savedLanguage="en"; try{savedLanguage=localStorage.getItem("mouadhPortfolioLanguage")||"en";}catch(e){}
+  languageSwitch.value=I18N[savedLanguage]?savedLanguage:"en";
+  applyLanguage(languageSwitch.value);
+  languageSwitch.addEventListener("change",()=>{const lang=languageSwitch.value;applyLanguage(lang);try{localStorage.setItem("mouadhPortfolioLanguage",lang);}catch(e){}});
+
+  /* ============ SUPABASE GUESTBOOK ============
+     Replace these two values with your Supabase Project URL and anon/public key.
+     Never put a service_role key in a public HTML file. */
+  const SUPABASE_URL = "https://wutyqyxcokpmewrxtigd.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_Rj4BqXySxWS02vG-xZv9cw_4eb-zck_";
+  const guestForm = $("#guestbook-form"), guestStatus = $("#guest-status");
+  const guestMessages = $("#guest-messages"), guestCount = $("#guest-count");
+  const guestCopy = {
+    en:{name:"Your name",message:"Your message",namePh:"Your name (or best alias)",messagePh:"Say hi, roast the site, or leave a joke I’ll pretend to understand...",post:"Send it into the void",loading:"Waking up the guestbook hamster...",empty:"The guestbook is waiting for its first message.",none:"Nobody here yet. The silence is deafening. Be first.",sent:"Published! Your words now live on the internet, rent-free.",failed:"Could not publish your message. Please try again.",setup:"The guestbook is temporarily unavailable. Please try again later.",count:n=>`${n} ${n===1?"message":"messages"}`,bad:"Please enter a name (2–24 characters) and a message (up to 400 characters)."},
+    fr:{name:"Votre nom",message:"Votre message",namePh:"Choisissez un nom",messagePh:"Écrivez quelque chose...",post:"Publier",loading:"Chargement des messages...",empty:"Le livre d’or attend son premier message.",none:"Aucun message. Soyez le premier !",sent:"Votre message a été publié !",failed:"Publication impossible. Réessayez.",setup:"Le livre d’or est temporairement indisponible. Réessayez plus tard.",count:n=>`${n} message${n===1?"":"s"}`,bad:"Entrez un nom (2 à 24 caractères) et un message (400 caractères maximum)."},
+    es:{name:"Tu nombre",message:"Tu mensaje",namePh:"Elige un nombre",messagePh:"Escribe algo...",post:"Publicar mensaje",loading:"Cargando mensajes...",empty:"El libro de visitas espera su primer mensaje.",none:"Aún no hay mensajes. ¡Sé el primero!",sent:"¡Tu mensaje se ha publicado!",failed:"No se pudo publicar. Inténtalo de nuevo.",setup:"El libro de visitas no está disponible temporalmente. Inténtalo más tarde.",count:n=>`${n} mensaje${n===1?"":"s"}`,bad:"Escribe un nombre (2–24 caracteres) y un mensaje (máximo 400)."}
+  };
+  let guestClient = null;
+  function setGuestStatus(message,kind=""){guestStatus.textContent=message;guestStatus.className=`guestbook-status ${kind}`;}
+  function renderGuestMessages(rows){
+    guestMessages.replaceChildren();
+    if(!rows.length){const empty=document.createElement("div");empty.className="guest-empty";empty.textContent=guestCopy[languageSwitch.value].none;guestMessages.append(empty);}
+    rows.forEach(row=>{
+      const card=document.createElement("article");card.className="guest-message";
+      const top=document.createElement("div");top.className="guest-message-top";
+      const name=document.createElement("span");name.className="guest-message-name";name.textContent=row.display_name;
+      const date=document.createElement("time");date.className="guest-message-date";date.dateTime=row.created_at;
+      const parsed=new Date(row.created_at);date.textContent=Number.isNaN(parsed.getTime())?"":parsed.toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"});
+      const message=document.createElement("p");message.className="guest-message-text";message.textContent=row.message;
+      top.append(name,date);card.append(top,message);guestMessages.append(card);
+    });
+    guestCount.textContent=guestCopy[languageSwitch.value].count(rows.length);
+  }
+  async function loadGuestMessages(){
+    if(!guestClient)return;
+    const {data,error}=await guestClient.from("guestbook_messages").select("id,display_name,message,created_at").order("created_at",{ascending:false}).limit(100);
+    if(error){setGuestStatus(error.message,"error");return;}
+    renderGuestMessages(data||[]);
+  }
+  function refreshGuestLanguage(){
+    const t=guestCopy[languageSwitch.value]||guestCopy.en;
+    $("#guest-name-label").textContent=t.name;$("#guest-message-label").textContent=t.message;
+    $("#guest-name").placeholder=t.namePh;$("#guest-message").placeholder=t.messagePh;
+    $("#guest-submit").childNodes[0].textContent=t.post+" ";$("#guest-feed-title").textContent=({en:"Community messages",fr:"Messages de la communauté",es:"Mensajes de la comunidad"})[languageSwitch.value];
+    if(!guestClient)setGuestStatus(t.setup);
+    else guestCount.textContent=t.count(guestMessages.querySelectorAll(".guest-message").length);
+  }
+  if(window.supabase && SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY!=="YOUR_SUPABASE_ANON_KEY"){
+    guestClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+    setGuestStatus(guestCopy.en.loading);loadGuestMessages();
+    guestClient.channel("guestbook-live").on("postgres_changes",{event:"*",schema:"public",table:"guestbook_messages"},loadGuestMessages).subscribe();
+  }else{setGuestStatus(guestCopy.en.setup);}
+  guestForm.addEventListener("submit",async e=>{
+    e.preventDefault();
+    if($("#guest-website").value)return;
+    const display_name=$("#guest-name").value.trim().replace(/\s+/g," ");
+    const message=$("#guest-message").value.trim();
+    const t=guestCopy[languageSwitch.value]||guestCopy.en;
+    if(display_name.length<2||display_name.length>24||!message||message.length>400){setGuestStatus(t.bad,"error");return;}
+    if(!guestClient){setGuestStatus(t.setup,"error");return;}
+    const submit=$("#guest-submit");submit.disabled=true;setGuestStatus(t.loading);
+    const {error}=await guestClient.from("guestbook_messages").insert({display_name,message});
+    submit.disabled=false;
+    if(error){setGuestStatus(error.message||t.failed,"error");return;}
+    $("#guest-message").value="";setGuestStatus(t.sent,"success");await loadGuestMessages();
+  });
+  refreshGuestLanguage();
+  languageSwitch.addEventListener("change",refreshGuestLanguage);
+
+  if (window.lucide) lucide.createIcons();
+
+  /* ============ BEHAVIOR ============ */
+  const nv = $("#nav"), burger = $("#burger"), menu = $("#menu");
+  const setMenu = o => { nv.classList.toggle("open", o); burger.setAttribute("aria-expanded", String(o)); };
+  burger.addEventListener("click", () => setMenu(!nv.classList.contains("open")));
+  // Event delegation keeps menu clicks working when translated links are rebuilt.
+  menu.addEventListener("click", e => {
+    if (e.target.closest("a.l")) setMenu(false);
+  });
+  addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+
+  const io = "IntersectionObserver" in window;
+  if (io) {
+    revealObserver = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add("vis");
+        revealObserver.unobserve(e.target);
+      }
+    }), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
+    document.querySelectorAll(".rev").forEach((el, i) => {
+      el.style.transitionDelay = (i % 3) * 70 + "ms";
+      revealObserver.observe(el);
+    });
+
+    const ao = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) {
+        const id = e.target.id;
+        document.querySelectorAll(".nav a.l").forEach(a => {
+          const active = a.getAttribute("href") === "#" + id;
+          a.classList.toggle("on", active);
+          if (active) a.setAttribute("aria-current", "true");
+          else a.removeAttribute("aria-current");
+        });
+      }
+    }), { rootMargin: "-45% 0px -50% 0px" });
+    nav.forEach(n => { const section = document.getElementById(n.split(":")[1]); if (section) ao.observe(section); });
+  } else {
+    document.querySelectorAll(".rev").forEach(el => el.classList.add("vis"));
+  }
+
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // A subtle custom cursor on precise-pointer desktop devices only.
+    const cursor = $("#custom-cursor");
+    const desktopPointer = matchMedia("(hover: hover) and (pointer: fine) and (min-width: 901px)").matches;
+    if (cursor && desktopPointer) {
+      let cursorFrame = 0, cursorX = -100, cursorY = -100;
+      addEventListener("pointermove", e => {
+        if (e.pointerType !== "mouse") return;
+        cursorX = e.clientX; cursorY = e.clientY;
+        if (!cursorFrame) cursorFrame = requestAnimationFrame(() => {
+          cursor.style.transform = `translate3d(${cursorX}px,${cursorY}px,0) translate(-50%,-50%)`;
+          cursor.classList.add("visible"); cursorFrame = 0;
+        });
+      }, { passive: true });
+      document.addEventListener("pointerover", e => {
+        if (e.target.closest("a,button,select,input,textarea,[role='button']")) cursor.classList.add("hovering");
+      });
+      document.addEventListener("pointerout", e => {
+        if (e.target.closest("a,button,select,input,textarea,[role='button']") && !e.relatedTarget?.closest?.("a,button,select,input,textarea,[role='button']")) cursor.classList.remove("hovering");
+      });
+      document.addEventListener("pointerdown", () => cursor.classList.add("hovering"));
+      document.addEventListener("pointerup", () => cursor.classList.remove("hovering"));
+      document.addEventListener("mouseleave", () => cursor.classList.remove("visible"));
+      document.addEventListener("mouseenter", () => cursor.classList.add("visible"));
+    }
+
+    // Magnetic movement is intentionally restrained so controls remain easy to use.
+    document.querySelectorAll(".btn,.theme-toggle,.icons a,.soc a").forEach(el => {
+      el.classList.add("magnetic");
+      el.addEventListener("pointermove", e => {
+        if (e.pointerType !== "mouse" || !desktopPointer) return;
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - (r.left + r.width / 2)) / r.width;
+        const y = (e.clientY - (r.top + r.height / 2)) / r.height;
+        el.style.setProperty("--mag-x", `${x * 5}px`);
+        el.style.setProperty("--mag-y", `${y * 5}px`);
+      });
+      el.addEventListener("pointerleave", () => {
+        el.style.setProperty("--mag-x", "0px");
+        el.style.setProperty("--mag-y", "0px");
+      });
+    });
+
+    const rig = $("#rig"), blobs = [...document.querySelectorAll(".blob")]; let t = false, mx = 0, my = 0;
+    addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5;
+      if (!t) { t = true; requestAnimationFrame(() => { rig.style.transform = `rotateY(${mx*24}deg) rotateX(${-my*24}deg)`; t = false; }); } }, { passive: true });
+    let s = false;
+    addEventListener("scroll", () => { if (!s) { s = true; requestAnimationFrame(() => { blobs.forEach(b => b.style.translate = `0 ${scrollY * b.dataset.p * -1}px`); s = false; }); } }, { passive: true });
+    $("#skills-grid").addEventListener("pointermove", e => { const c = e.target.closest(".sk"); if (!c) return; const r = c.getBoundingClientRect(); c.style.setProperty("--x", e.clientX - r.left + "px"); c.style.setProperty("--y", e.clientY - r.top + "px"); });
+  }
+})();
+</script>
+
+<style id="visible-motion-fix">
+/* Keep the normal system cursor visible everywhere. */
+html, body, body *, body a, body button, body select, body input, body textarea {
+  cursor: auto !important;
+}
+#custom-cursor { display: none !important; }
+
+/* Clear, noticeable but polished page entrance. */
+@keyframes portfolioEnter {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+body.motion-ready main {
+  animation: portfolioEnter .9s cubic-bezier(.2,.75,.25,1) both;
+}
+
+/* Scroll reveal is applied by the observer below. */
+.motion-reveal {
+  opacity: 0;
+  transform: translateY(34px) scale(.985);
+  filter: blur(3px);
+  transition:
+    opacity .85s cubic-bezier(.2,.75,.25,1),
+    transform .85s cubic-bezier(.2,.75,.25,1),
+    filter .85s cubic-bezier(.2,.75,.25,1);
+  will-change: opacity, transform, filter;
+}
+.motion-reveal.motion-visible, .motion-reveal.vis {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+/* Make hover feedback obvious without making cards jump too far. */
+.project, .project-card, .pj, .book, .book-card, .reading-card,
+.sk, .character-card, .series-card, .writer-feature,
+.guestbook-message, .message-card, .card {
+  transition:
+    transform .42s cubic-bezier(.2,.75,.25,1),
+    box-shadow .42s cubic-bezier(.2,.75,.25,1),
+    border-color .42s ease,
+    background-color .42s ease !important;
+}
+@media (hover:hover) and (pointer:fine) {
+  .project:hover, .project-card:hover, .pj:hover,
+  .book:hover, .book-card:hover, .reading-card:hover,
+  .sk:hover, .character-card:hover, .series-card:hover,
+  .writer-feature:hover, .guestbook-message:hover,
+  .message-card:hover, .card:hover {
+    transform: translateY(-7px) !important;
+    box-shadow: 0 18px 48px rgba(0,0,0,.22) !important;
+    border-color: var(--lilac, #a78bfa) !important;
+  }
+  .btn, .theme-toggle, .nav a, .soc a, .icons a {
+    transition:
+      transform .35s cubic-bezier(.2,.75,.25,1),
+      box-shadow .35s ease,
+      background-color .35s ease,
+      border-color .35s ease !important;
+  }
+  .btn:hover, .theme-toggle:hover, .soc a:hover, .icons a:hover {
+    transform: translateY(-3px) scale(1.025) !important;
+    box-shadow: 0 10px 28px rgba(139,92,246,.2);
+  }
+}
+@media (hover:none) {
+  .pj:active, .sk:active, .series-card:active, .book:active, .book-card:active, .card:active {
+    transform: scale(.975) !important;
+    filter: brightness(1.12);
+  }
+  .btn:active, .theme-toggle:active, .soc a:active, .icons a:active {
+    transform: scale(.96) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.motion-ready main { animation: none !important; }
+  .motion-reveal { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
+  .project:hover, .project-card:hover, .pj:hover, .book:hover,
+  .book-card:hover, .reading-card:hover, .sk:hover,
+  .character-card:hover, .series-card:hover, .writer-feature:hover,
+  .guestbook-message:hover, .message-card:hover, .card:hover {
+    transform: none !important;
+  }
+}
+
+/* ============ PORTFOLIO POLISH — subtle premium finish ============ */
+.reading-progress{position:fixed;inset:0 0 auto;height:3px;z-index:1000;pointer-events:none;background:transparent}
+.reading-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--purple),var(--sky));box-shadow:0 0 14px rgba(139,92,246,.65);transition:width .08s linear}
+body{background-attachment:fixed}
+section:not(.hero)::before{content:"";position:absolute;top:0;left:50%;width:min(72%,820px);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--line),rgba(147,197,253,.22),transparent);pointer-events:none}
+.projects{align-items:stretch;gap:clamp(1rem,2.5vw,1.5rem)}
+.pj{display:flex;flex-direction:column;isolation:isolate}
+.pj::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(145deg,rgba(196,181,253,.07),transparent 38%,rgba(37,99,235,.06));opacity:0;transition:opacity .45s;pointer-events:none;z-index:-1}
+.pj:hover::after{opacity:1}
+.pj .shot{background:linear-gradient(135deg,rgba(139,92,246,.16),rgba(37,99,235,.12));border-bottom:1px solid rgba(196,181,253,.1)}
+.pj .txt{display:flex;flex-direction:column;flex:1}
+.pj .pl{margin-top:auto;padding-top:1.2rem;flex-wrap:wrap}
+.pj h3{display:flex;align-items:center;gap:.55rem}
+.pj h3::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sky);box-shadow:0 0 12px var(--sky);flex:none}
+.btn,.nav a.l,.pj,.theme-toggle{ -webkit-tap-highlight-color:transparent }
+::selection{background:rgba(139,92,246,.45);color:#fff}
+@media(max-width:650px){
+  .reading-progress{height:2px}
+  .pj{border-radius:23px}
+  .pj .txt{padding:1.25rem}
+  .pj .pl{gap:1rem}
+}
+@media(hover:none){.pj:hover{transform:none;box-shadow:none}.pj:hover .shot svg,.pj:hover .shot img{transform:none}}
+
+
+/* ============ CALUDE EASTER-EGG BANNER ============ */
+.calude-banner{position:relative;isolation:isolate;overflow:hidden;width:min(1160px,100% - 2.5rem);margin:clamp(6.5rem,12vw,9rem) auto 0;padding:clamp(1.4rem,4vw,2.8rem) 1.2rem;text-align:center;border:1px solid rgba(196,181,253,.32);border-radius:30px;background:linear-gradient(120deg,rgba(139,92,246,.2),rgba(37,99,235,.16)),rgba(10,12,30,.62);box-shadow:0 22px 65px rgba(0,0,0,.28),0 0 45px rgba(139,92,246,.12);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.calude-banner::before{content:"";position:absolute;inset:-80% 20%;z-index:-1;background:radial-gradient(ellipse,rgba(139,92,246,.25),transparent 65%);pointer-events:none}
+.calude-banner h2{max-width:none;margin:0;font:800 clamp(2rem,7vw,5.2rem)/.98 var(--sans);letter-spacing:-.055em;background:linear-gradient(100deg,#fff,var(--lilac) 48%,var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.calude-banner p{margin:.8rem 0 0;color:var(--muted);font-size:clamp(.95rem,2vw,1.15rem);font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.calude-banner .calude-caption{display:block;margin-top:.65rem;color:rgba(196,181,253,.72);font-size:.68rem;font-weight:700;letter-spacing:.2em}
+@media(max-width:520px){.calude-banner{border-radius:22px;margin-top:6rem}.calude-banner h2{font-size:clamp(1.8rem,9vw,3rem)}}
+
+</style>
+<script id="visible-motion-controller">
+(() => {
+  const start = () => {
+    document.body.classList.add('motion-ready');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const selectors = [
+      'main section .wrap > h2',
+      'main section .wrap > .sub',
+      'main section .wrap > div',
+      'main section .wrap > figure',
+      'main section .wrap > p',
+      '#skills-grid > *',
+      '#pj-grid > *',
+      '#series-grid > *',
+      '#int-list > *',
+      '#tl > *',
+      '#guestbook-list > *',
+      '.guestbook-messages > *'
+    ].join(',');
+
+    const reveal = (root = document) => {
+      const items = root.querySelectorAll(selectors);
+      items.forEach((el, index) => {
+        if (el.classList.contains('motion-reveal')) return;
+        el.classList.add('motion-reveal');
+        el.style.transitionDelay = `${(index % 4) * 90}ms`;
+        observer.observe(el);
+      });
+    };
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('motion-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -45px 0px' });
+
+    reveal();
+    const mutationObserver = new MutationObserver(records => {
+      records.forEach(record => record.addedNodes.forEach(node => {
+        if (node.nodeType === 1) {
+          if (node.matches?.(selectors)) {
+            node.classList.add('motion-reveal');
+            observer.observe(node);
+          }
+          reveal(node);
+        }
+      }));
+    });
+    mutationObserver.observe(document.querySelector('main') || document.body, {
+      childList: true, subtree: true
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else {
+    start();
+  }
+})();
+</script>
+
+
+<script id="reading-progress-controller">
+(() => {
+  const bar = document.querySelector('#reading-progress span');
+  if (!bar) return;
+  let queued = false;
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = `${max > 0 ? Math.min(100, Math.max(0, window.scrollY / max * 100)) : 0}%`;
+    queued = false;
+  };
+  const requestUpdate = () => {
+    if (!queued) { queued = true; requestAnimationFrame(update); }
+  };
+  window.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', requestUpdate, { passive: true });
+  update();
+})();
+</script>
+
+<script id="mz-polish-js">
+document.addEventListener('DOMContentLoaded',function(){
+ var m=document.querySelector('main')||document.body;
+ if(!m.id)m.id='main';
+ if(m!==document.body)m.setAttribute('tabindex','-1');
+ if(!document.querySelector('.skip,.skip-link,.mz-skip')){var a=document.createElement('a');a.className='mz-skip';a.href='#'+m.id;a.textContent='Skip to content';document.body.insertBefore(a,document.body.firstChild)}
+ if(!document.querySelector('h1')){var h=document.createElement('h1');h.className='mz-sr';h.textContent=document.title.split(/\s[\u2014\u2013|-]\s/)[0];m===document.body?m.insertBefore(h,m.firstChild):m.parentNode.insertBefore(h,m)}
+ document.querySelectorAll('input:not([type=hidden]),select,textarea').forEach(function(e){
+  if(e.getAttribute('aria-hidden')==='true'||(e.labels&&e.labels.length)||e.getAttribute('aria-label')||e.getAttribute('aria-labelledby'))return;
+  var t=e.placeholder||(e.id||e.name||e.type).replace(/([a-z])([A-Z])/g,'$1 $2');
+  e.setAttribute('aria-label',t.charAt(0).toUpperCase()+t.slice(1));
+ });
+});
+</script>
+<script id="mz-fun">(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],pick=a=>a[Math.floor(Math.random()*a.length)];
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches,typing=e=>/INPUT|TEXTAREA/.test(e.target.tagName);
+const TO=document.createElement("div");TO.className="fun-toast";TO.setAttribute("role","status");document.body.appendChild(TO);
+let tt;const toast=m=>{TO.textContent=m;TO.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>TO.classList.remove("on"),2800)};
+/* loading messages, once per session */
+try{if(!RM&&!sessionStorage.getItem("mzfun")){sessionStorage.setItem("mzfun","1");const L=document.createElement("div");L.className="fun-load";L.innerHTML="<b>MZ</b><span></span>";document.body.appendChild(L);
+const m=["Compiling personality…","Asking uncle CLAUDE for permission…","Hunting one missing semicolon…","Ready. Mostly."],sp=L.lastChild;let i=0;
+const go=()=>{sp.textContent=m[i++];i<m.length?setTimeout(go,340):setTimeout(()=>L.classList.add("gone"),420)};go();L.onclick=()=>L.classList.add("gone")}}catch(e){}
+/* hero: rotating status */
+const S=["Currently: refactoring my to-do list into a to-don’t list","Currently: arguing with a bug that has tenure","Currently: 14 tabs deep, all of them “research”","Currently: pretending the code works on purpose","Currently: googling things I already knew yesterday","Currently: negotiating with CSS (it’s not going well)"];
+const hs=document.createElement("button");hs.type="button";hs.className="fun-status";hs.setAttribute("aria-label","Change my status");let si=0;const setS=()=>{hs.textContent=S[si++%S.length]};setS();
+const sub=$("#h-sub");if(sub)sub.after(hs);hs.onclick=setS;if(!RM)setInterval(setS,5500);
+/* skills: jokes on hover (desktop) or tap (mobile) */
+const JA=["Indentation is my love language. Whitespace is law.","Because some buttons deserve a window of their own.","“11” - 1 = 10, but “11” + 1 = “111”. I stopped asking.","Not a programming language. Say it again, I dare you.","Centering a div: solved. Don’t touch it. Don’t even look.","Declared dead every year. Still quietly running half the internet.","SELECT * FROM my_patience WHERE queries > 3;","Turning “it doesn’t work” into “it doesn’t work, but now I know why.”"];
+const tip=document.createElement("div");tip.className="fun-tip";document.body.appendChild(tip);let hT;
+const showTip=(c,x,y)=>{const t=JA[[...c.parentNode.children].indexOf(c)];if(!t)return;tip.textContent=t;tip.classList.add("on");const w=tip.offsetWidth;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,x-w/2))+"px";tip.style.top=Math.max(8,y-tip.offsetHeight-14)+"px"};
+const hideTip=()=>tip.classList.remove("on");
+document.addEventListener("mousemove",e=>{const c=e.target.closest&&e.target.closest(".sk");c?showTip(c,e.clientX,e.clientY):hideTip()});
+/* projects: a tagline each (re-applied if the grid re-renders) */
+const PT={"MOUZA WATCHLIST":"Where “I’ll start that series tomorrow” goes to be judged.","HOW MANY FPS?":"Ends every argument that starts with “my PC runs everything.”","MOUZA PC BUILDER":"Build the dream rig. Reality and the price tag sold separately.","CLIFF HOUSE — Saltline Builders":"A house gets built while you scroll. Zero permits, zero dust.","MOUZA BOOKS":"A bookshop where checkout is a plot twist."};
+const tag=()=>$$("#pj-grid .pj").forEach(c=>{if(c.querySelector(".fun-p"))return;const h=c.querySelector("h3"),t=h&&PT[h.textContent.trim()];if(t){const p=document.createElement("p");p.className="fun-p";p.textContent=t;h.after(p)}});
+tag();const pg=$("#pj-grid");if(pg)new MutationObserver(tag).observe(pg,{childList:true});
+/* click reactions: navigation, buttons, and a unique line per section */
+const NV={home:"Back at the top. Nostalgia hits hard.",about:"Reading my bio? Bold. Respect.",journey:"Story time. No spoilers, I promise.",skills:"Opening the toolbox. Hover for opinions.",interests:"Warning: contains actual personality.",writer:"Shh. Dostoevsky is thinking.",projects:"The part where I try to look employable.",guestbook:"Leave a mark. Preferably not a stain.",contact:"The final boss: sending an actual email."};
+const L={name:["Yes, that’s my real name. No, it’s not a username.","Mouadh Zayani. Pronounced exactly as spelled, for once.","Hi. I’m the one behind the screen."],chip:["Learning: because Stack Overflow can’t do it all.","Thinking: dangerous, but I’m trying it.","Becoming: still in beta. Updates pending."],tag:["Yes, that’s a whole personality now.","Fun fact: this was not planned.","Confession: I do this even when nobody’s watching."],step:["Plot twist: it was me.","Chapter closed. Coffee refilled.","Character development in progress."],link:["Opening in a new tab. Don’t worry, this one waits for you.","Going live. Please clap."],soc:["Great taste in links.","Click responsibly. I follow back, sometimes."],phil:["Be the semicolon you wish to see in the code.","If a bug is fixed and nobody reviews it, did it ever exist?","Deep thought: tabs are just spaces that went to therapy.","Procrastination is just future-me’s job security."],foot:["Still here? Respect.","The scroll bar is not a loyalty program.","Refresh for a new personality. Not guaranteed."]};
+document.addEventListener("click",e=>{const t=e.target,c=s=>t.closest&&t.closest(s);let a;
+if(c("#theme-toggle"))setTimeout(()=>toast(document.documentElement.dataset.theme==="light"?"Light mode. Brave. Please warn your retinas.":"Welcome back to the dark side. We have cookies."),60);
+else if(a=c(".menu a.l"))NV[(a.getAttribute("href")||"").slice(1)]&&toast(NV[(a.getAttribute("href")||"").slice(1)]);
+else if(c(".cta .btn.pri"))toast("Explore responsibly. Snacks recommended.");
+else if(c(".cta .btn"))toast("Spoiler: the plot has holes, but the hero grows.");
+else if(c("#h-name"))toast(pick(L.name));
+else if(c(".chip"))toast(pick(L.chip));
+else if(c(".sk")&&matchMedia("(hover:none)").matches){showTip(c(".sk"),e.clientX,e.clientY);clearTimeout(hT);hT=setTimeout(hideTip,3200)}
+else if(c(".tags li"))toast(pick(L.tag));
+else if(c(".step button"))toast(pick(L.step));
+else if(c(".writer-portrait"))toast("Dostoevsky would need 40 pages to describe this click.");
+else if(c("#pj-grid a"))toast(pick(L.link));
+else if(c(".phil h2"))toast(pick(L.phil));
+else if(c("a[href^='mailto:']"))toast("Opening your mail app. Please be kind to the subject line.");
+else if(c("#soc a,#h-icons a"))toast(pick(L.soc));
+else if(c("#foot"))toast(pick(L.foot));
+});
+/* easter eggs: Konami code, typing “claude”, tab title, console */
+const K=["arrowup","arrowup","arrowdown","arrowdown","arrowleft","arrowright","arrowleft","arrowright","b","a"];let ki=0,buf="";
+addEventListener("keydown",e=>{if(typing(e))return;const k=e.key.toLowerCase();ki=k===K[ki]?ki+1:(k===K[0]?1:0);
+if(ki===K.length){ki=0;document.documentElement.classList.add("fun-party");setTimeout(()=>document.documentElement.classList.remove("fun-party"),4200);toast("Cheat code accepted. It does nothing useful. Very powerful.")}
+if(k.length===1){buf=(buf+k).slice(-6);if(buf==="claude")toast("Uncle CLAUDE heard that. He says the ideas were all yours.")}});
+const T0=document.title;document.addEventListener("visibilitychange",()=>{document.title=document.hidden?"Psst… come back. I made cookies.":T0});
+console.log("%cHey, developer 👋","font:700 18px system-ui;color:#c4b5fd","Inspecting my site? Respect. Hire me before you find the bugs.");
+})();</script>
+<script id="mz-fun2">(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],pick=a=>a[Math.floor(Math.random()*a.length)],H=document.documentElement;
+const TO=$(".fun-toast")||document.body.appendChild(Object.assign(document.createElement("div"),{className:"fun-toast"}));let tt;
+const toast=m=>{TO.textContent=m;TO.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>TO.classList.remove("on"),3000)};
+/* HERO: time-aware greeting + returning-visitor counter; click the rig to overclock it */
+let v=1;try{v=(+localStorage.getItem("mzv")||0)+1;localStorage.setItem("mzv",v)}catch(e){}
+const hr=new Date().getHours(),wh=$(".hero .where");
+if(wh){const g=document.createElement("p");g.className="fun-greet";g.textContent=(hr<5?"Still awake? Same. Let’s call it research.":hr<12?"Good morning. Coffee first, portfolio second.":hr<18?"Good afternoon. Browsing portfolios totally counts as work.":"Good evening. Bold of you to read portfolios at this hour.")+(v>1?" Visit #"+v+": you’re basically staff now.":"");wh.before(g)}
+const rig=$("#rig"),RG=["Overclocked. Warranty void. Totally worth it.","Thermals fine. Ego also fine.","Fans at 100%. Neighbors concerned."];
+/* ABOUT: corporate-speak translator (English only) + a quip per language */
+const CB=["Results-driven Computer Science candidate (Tunisia region) with a proactive passion for technology, programming, philosophy and self-optimization. Stakeholders (friends) rate the scope as “a lot.”","Leverages continuous learning to convert curiosity into deliverables. Reverse-engineers programs, people and the world at scale. Documentation for people remains in beta.","Core competencies: shipping things (CS) and asking better questions about human behavior (philosophy, psychology). Incident response is typically conducted at 2 a.m.","Strategic roadmap: international expansion, with Spain as the primary market. Product is in perpetual beta. v1.0 is out of scope."];
+const LG=["Native speaker. Fluent in sarcasm too.","Oui. Baguette-level fluency, achieved.","Fluent, mostly from reading error messages.","En progreso. Mi acento está en beta."];
+const ah=$(".about-head"),ab=$("#about-body");
+if(ah&&ab){const b=document.createElement("button");b.type="button";b.className="btn fun-corp";b.setAttribute("aria-pressed","false");b.textContent="Translate to corporate";ah.appendChild(b);
+let on=false,orig=[];const lbl=()=>{b.setAttribute("aria-pressed",on);b.textContent=on?"Back to human":"Translate to corporate"};
+b.onclick=()=>{const ps=$$("#about-body > p");on=!on;if(on){orig=ps.map(p=>p.textContent);ps.forEach((p,i)=>CB[i]&&(p.textContent=CB[i]))}else orig.forEach((t,i)=>ps[i]&&(ps[i].textContent=t));lbl();toast(on?"Synergy levels: dangerously high.":"Human mode restored. Deep breath.")};
+new MutationObserver(()=>{on=false;lbl();b.style.display=H.lang==="en"?"":"none"}).observe(ab,{childList:true})}
+/* JOURNEY: open every chapter for an achievement */
+const op=new Set([0]);let ach=0;
+/* SKILLS + INTERESTS: self-rating quips, one reaction per interest card */
+const SN=["Rating my skills? Returns undefined. Honest, at least.","Learning curve? More like a staircase with missing steps.","Expert level: finding the right words to Google on the first try."];
+const IQ=["If you click it twice, is it still the same click?","Achievement unlocked: clicked a decorative SVG. Rarity: embarrassing.","¡Hola! Bonjour! Marhaba! Okay, I’m out of greetings.","Rep counted. Form: questionable. Commitment: unshakeable.","Plot twist: nothing happens. Like the finales of a few series I won’t name."];
+/* NAVIGATION: a checkpoint dot on every section you reach, plus a completion toast */
+const IDS=["home","about","journey","skills","interests","writer","projects","guestbook","contact"],seen=new Set();
+const mark=()=>$$(".menu a.l").forEach(a=>a.classList.toggle("fun-seen",seen.has((a.getAttribute("href")||"").slice(1))));
+if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!seen.has(e.target.id)){seen.add(e.target.id);mark();if(IDS.every(i=>seen.has(i)))toast("Checkpoint 9/9. 100% explored. No DLC, but there’s a guestbook.")}}),{rootMargin:"-45% 0px -45% 0px"});IDS.forEach(i=>{const s=document.getElementById(i);s&&io.observe(s)})}
+const mn=$("#menu");if(mn)new MutationObserver(mark).observe(mn,{childList:true});
+let bc=0,bt;
+/* PROJECTS + BUTTONS: hover bubbles and a per-project line on click */
+const PM={"MOUZA WATCHLIST":["Judge my queue","Opening the list of shows I swore I’d finish."],"HOW MANY FPS?":["Settle the debate","Calculating. Your GPU’s self-esteem may vary."],"MOUZA PC BUILDER":["Spend pretend money","Cart opened. Your actual wallet remains safe."],"CLIFF HOUSE — Saltline Builders":["Walk the site","Foundations first. The view comes after the paperwork."],"MOUZA BOOKS":["Browse the plot twists","Shop opened. No refunds on emotional damage."]};
+const pj=()=>$$("#pj-grid .pj").forEach(c=>{const h=c.querySelector("h3"),m=h&&PM[h.textContent.trim()],a=c.querySelector(".pl a");if(m&&a&&!a.dataset.fun){a.dataset.fun=m[0];a.dataset.q=m[1]}});
+pj();const pg=$("#pj-grid");if(pg)new MutationObserver(pj).observe(pg,{childList:true});
+/* CONTACT: subject-line roulette that really fills the email link */
+const cd=$("#cards");
+if(cd){const SJ=["Your site made me click twice","I found the bug (it’s a feature)","Job offer (not a scam, I checked twice)","Re: Re: Re: Fwd: Hello","Urgent: your portfolio is too nice","Tabs vs spaces: asking for a friend"];
+const r=document.createElement("button");r.type="button";r.className="btn fun-roll";r.textContent="🎲 Nothing to say? Roll a subject line";cd.after(r);let last=-1;
+r.onclick=()=>{let i;do{i=Math.floor(Math.random()*SJ.length)}while(i===last);last=i;const a=$("#cards .cc");r.textContent="“"+SJ[i]+"”. Roll again?";if(a)a.href=a.getAttribute("href").split("?")[0]+"?subject="+encodeURIComponent(SJ[i]);toast("Subject locked. The email button now uses it. Edit freely.")}}
+[[".cta .btn.pri","No refunds on curiosity"],[".cta .btn:not(.pri)","Contains 40% plot, 60% snacks"],["#guest-submit","Delivered by a very caffeinated pigeon"],["#cards .cc","Be kind to the subject line"],[".fun-roll","Chaos, but organized"],[".brand","Mouadh Zayani. Not a rejected Pokémon."]].forEach(([s,t])=>{const e=$(s);if(e)e.dataset.fun=t});
+const t2=document.createElement("div");t2.className="fun-tip";t2.setAttribute("role","tooltip");document.body.appendChild(t2);
+const dq=e=>e.target.closest&&e.target.closest("[data-fun]");
+const sh=e=>{const el=dq(e);if(!el)return;t2.textContent=el.dataset.fun;t2.classList.add("on");const r=el.getBoundingClientRect(),w=t2.offsetWidth;t2.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+"px";t2.style.top=Math.max(8,r.top-t2.offsetHeight-10)+"px";clearTimeout(t2.h);t2.h=setTimeout(()=>t2.classList.remove("on"),3000)};
+document.addEventListener("mouseover",sh);document.addEventListener("focusin",sh);
+document.addEventListener("mouseout",e=>{if(dq(e))t2.classList.remove("on")});document.addEventListener("focusout",e=>{if(dq(e))t2.classList.remove("on")});
+/* click reactions (these run after the originals, so the more specific line wins) */
+document.addEventListener("click",e=>{const t=e.target,c=s=>t.closest&&t.closest(s);let x;
+if(c(".brand")){bc++;clearTimeout(bt);bt=setTimeout(()=>bc=0,1500);if(bc>=5){bc=0;H.classList.add("fun-dev");setTimeout(()=>H.classList.remove("fun-dev"),6000);toast("Dev mode on: every box exposed. Please ignore my margins.")}else if(bc===3)toast("Three clicks. Two more and I show you my margins.")}
+else if(rig&&c(".stage")&&!c(".chip")){rig.classList.remove("fun-oc");void rig.offsetWidth;rig.classList.add("fun-oc");setTimeout(()=>rig.classList.remove("fun-oc"),900);toast(pick(RG))}
+else if(x=c(".step button")){const s=x.closest(".step");if(s.classList.contains("open"))op.add($$(".step").indexOf(s));if(!ach&&op.size>=$$(".step").length){ach=1;toast("Every chapter unlocked. Achievement: Actually Reads Things.")}}
+else if(x=c(".langs span"))toast(LG[$$(".langs span").indexOf(x)]||"Fluent in sarcasm, too.");
+else if(c("#skills .note"))toast(pick(SN));
+else if(x=c(".int .art"))toast(IQ[$$(".int").indexOf(x.closest(".int"))]||"Plot twist: it’s just an SVG.");
+else if((x=c("#pj-grid a"))&&x.dataset.q)toast(x.dataset.q)});
+/* FOOTER: live signature and a bug that crawls around until you squash it */
+const ft=$("footer"),fo=$("#foot");
+if(ft&&fo){let sq=0;const t0=Date.now(),sg=document.createElement("p"),bg=document.createElement("button");
+sg.className="fun-sig";fo.after(sg);bg.type="button";bg.className="fun-bug";bg.textContent="🐛";bg.setAttribute("aria-label","A bug is loose in the footer. Squash it");ft.appendChild(bg);
+const up=()=>{const s=Math.floor((Date.now()-t0)/1000);sg.textContent="Time on site: "+Math.floor(s/60)+"m "+s%60+"s. Known bugs: 0. Squashed: "+sq+"."};up();setInterval(up,1000);
+const BQ=["Bug squashed. Three more appeared, as tradition demands.","Another one down. Technically, it was a feature.","Exterminator rank: legendary. Your mouse deserves a raise."];
+bg.onclick=()=>{sq++;up();bg.classList.add("sq");toast(BQ[Math.min(sq,BQ.length)-1]);setTimeout(()=>bg.classList.remove("sq"),1400)}}
+/* EASTER EGGS: typed words, plus a nudge after 30 idle seconds */
+const EW={sudo:"mouadh is not in the sudoers file. This incident will be reported.",hire:"Direct. I respect it. The Contact section is right below.",fps:"This page runs smooth. My sleep schedule runs at 12 FPS.",bug:"You said the b-word. It lives in the footer. Go hunt it."};
+let eb="";addEventListener("keydown",e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.key.length!==1)return;eb=(eb+e.key.toLowerCase()).slice(-5);const k=Object.keys(EW).find(w=>eb.endsWith(w));if(k){eb="";toast(EW[k])}});
+let idle,idleN=0;const rs=()=>{clearTimeout(idle);if(idleN<2)idle=setTimeout(()=>{idleN++;toast(idleN===1?"Still there? I’ll pretend to be busy too.":"Idle again. My code does this daily, so no judgment.")},30000)};
+["pointerdown","keydown","scroll","touchstart"].forEach(n=>addEventListener(n,rs,{passive:true}));rs();
+})();</script>
+<style id="mz-frames">
+/* Each project card is framed in the colour of its own website (set as frame: in CONFIG.projects). */
+#pj-grid .pj[data-frame]{border-color:var(--frame);border-color:color-mix(in srgb,var(--frame) 70%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--frame) 18%,transparent)}
+#pj-grid .pj[data-frame]:hover{border-color:var(--frame);box-shadow:0 0 0 1px color-mix(in srgb,var(--frame) 45%,transparent),0 36px 80px color-mix(in srgb,var(--frame) 32%,transparent)}
+#pj-grid .pj[data-frame] .badge{border-color:var(--frame)}
+#pj-grid .pj[data-frame] h3::before{background:var(--frame);box-shadow:0 0 12px var(--frame)}
+@media(hover:none){#pj-grid .pj[data-frame]:hover{box-shadow:0 0 0 1px color-mix(in srgb,var(--frame) 18%,transparent)}}
+</style>
+<script id="mz-frames-js">
+(function(){try{
+  var g=document.getElementById("pj-grid"); if(!g||typeof CONFIG==="undefined")return;
+  var paint=function(){var list=CONFIG.projects||[];g.querySelectorAll(".pj").forEach(function(c,i){var f=list[i]&&list[i].frame;if(f&&c.getAttribute("data-frame")!==f){c.setAttribute("data-frame",f);c.style.setProperty("--frame",f)}})};
+  paint(); new MutationObserver(paint).observe(g,{childList:true});
+}catch(e){console.warn(e)}})();
+</script>
+</body>
+</html>
